@@ -1,0 +1,13 @@
+{
+  "extracted_at_utc": "2026-11-29T07:06:10.316Z",
+  "source_path": "validation/live_20261129/races_5_11/raw_snapshots.jsonl",
+  "source_bytes_read": 278469,
+  "source_sha256": "e51f80c2a0b6daeb3a32ee599b2f158e74f46952429ddaba448e7a8b38117933",
+  "selection_rule": "Exact unchanged JSONL lines where request.raceNo == 5; no record content modified.",
+  "output_path": "validation/live_20261129/race_5_raw.jsonl",
+  "output_sha256": "dcaabe165fb9f1f5da0a505567c769afb297291ec4fe5af99e8d57312687d4f1",
+  "race_5_record_count": 16,
+  "first_observed_at_utc": "2026-11-29T06:48:53.813Z",
+  "last_observed_at_utc": "2026-11-29T07:05:54.407Z",
+  "note": "The source collector may append later records after this byte snapshot; this extraction is frozen."
+}

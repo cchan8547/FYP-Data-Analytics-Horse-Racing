@@ -1,6 +1,6 @@
 # Data Analytics for Horse Racing — FYP Project Handover
 
-**Handover updated:** 24 November 2026
+**Handover updated:** 29 November 2026
 **Project:** Final Year Project / capstone  
 **Main topic:** Hong Kong horse-racing probability prediction and WIN-betting evaluation  
 **Current extension:** Timestamped WIN-odds collection and approximate horse-level money-flow reconstruction
@@ -9,7 +9,7 @@
 
 This ZIP is a portable handover for a new FYP project. It contains the completed interim report, reproducible analysis source and data, an editable 9-minute presentation, and the standalone money-flow prototype. It is self-contained; access to the previous conversation is not required.
 
-The empirical report and slides have already been completed and checked. The money-flow prototype is newer and has passed offline tests, but its live calculation has **not** yet been validated against an active HKJC market.
+The empirical report and slides have already been completed and checked. The money-flow prototype has passed 18 automated tests and now includes a complete Sha Tin Race 5 active-market validation on 29 November 2026: five no-lookahead pre-race cutoffs, raw selling-state transitions, and exact matching of all ten final raw WIN odds to the official results page. Its stake reconstruction remains approximate and is not yet evidence of predictive or betting value.
 
 ### Suggested first message in the new project
 
@@ -59,10 +59,13 @@ Large HTML caches, repeated PDF-page QA renders, temporary Python bytecode, and 
 - Folder: `04_Money_Flow_Prototype/`
 - Main program: `hkjc_money_flow.py`
 - Documentation: its local `README.md`
-- Tests: 15 automated tests passed; standalone extraction and rerun also passed.
+- Tests: 18 automated tests passed; standalone extraction and rerun also passed.
 - Uses two read-only public GraphQL queries for WIN odds and WIN pool investment.
 - Supports continuous collection, offline JSON/JSONL input, raw audit snapshots, normalized CSV output, interval estimates, restart recovery, and data-quality warnings.
-- A real public request returned a future pre-sale pool with `STOP_SELL`, empty odds, and null investment. This validates the request path and graceful empty-state handling, **not** active-market money-flow accuracy.
+- `analyze_money_flow.py` reproduces fixed T-15, T-10, T-5, T-1 and scheduled-T0 estimates without using future observations; all Race 5 CSV outputs were exactly regenerated from the frozen raw input.
+- The initial real public request returned a future pre-sale pool with `STOP_SELL`, empty odds, and null investment, validating graceful empty-state handling.
+- The 29 November 2026 Sha Tin Race 5 evidence now adds active selling states, complete fixed-cutoff analysis, observed post-scheduled-start selling, and a ten-runner exact match between final raw `oddsValue` and the official results-page **Win Odds** column. See `validation/live_20261129/RACE_5_VALIDATION.md`.
+- Scheduled T0 is not the observed market close: Race 5 investment was HK$7,751,105 at the selected scheduled-T0 observation and HK$22,344,300 at the first observed `STOP_SELL` state. The later state is excluded from fixed-cutoff features.
 - The included numerical demonstration is explicitly synthetic and must never be presented as observed HKJC money flow.
 
 ## 2. Verified research design
@@ -201,17 +204,17 @@ Interpretation constraints:
 - Any future predictive feature must use only information available at a fixed pre-race cutoff, with the market baseline evaluated at that same cutoff.
 - Official final dividends remain suitable for after-race settlement, but do not prove earlier betting executability.
 
-Live odds-field semantics remain unverified against an active market. Do not force the third-party decimal-odds convention onto archived or GraphQL fields without direct validation.
+For Sha Tin Race 5 on 29 November 2026, all ten raw `oddsValue` entries at the first observed closed state exactly match the official results-page Win Odds column. This validates the displayed-odds field identity for that race only. Displayed odds still differ from exact `dividend / 10` returns, and other races retain the conservative unverified-odds warning until independently checked. Do not force a decimal-odds convention onto archived or future GraphQL fields without validation.
 
 ## 5. Highest-priority next work
 
 1. **Resolve information timing and executability.** Final archived odds may not have been observable at the simulated betting time.
-2. **Validate live odds semantics and synchronization.** On an active race day, compare GraphQL values, official pages, source timestamps, and subsequent official dividends.
+2. **Extend live validation across more races.** Repeat the Race 5 official Win Odds and dividend comparison, preserve source-time and negative-flow warnings, and distinguish scheduled cutoffs from observed market close.
 3. **Add rolling-origin evaluation.** The current interim design has only one validation season and one test season.
 4. **Fit the prespecified market-anchored shrinkage upgrade.** Estimate its weight using training and rolling validation only, and test whether the trained model contributes stable incremental information.
 5. **Run controlled learner tuning and a small prespecified feature ablation.** Use matched feature sets where appropriate; do not freely search the test set for a preferred result.
 6. **Reassess betting only with chronologically frozen rules and genuinely new data.**
-7. Add money-flow features only after the live collection and approximation have been validated; keep them separate from the current baseline until then.
+7. Add money-flow features only after broader multi-race validation and a chronologically frozen evaluation design; keep them separate from the current baseline until then. The single Race 5 analysis is not predictive evidence.
 
 Other acknowledged limitations: left-censored histories, simplified non-finish mechanisms, and incomplete sectional, equipment, trackwork, veterinary, weather, and related information.
 
@@ -249,6 +252,19 @@ python3 hkjc_money_flow.py demo --output-dir my_demo
 ```
 
 Use a new output directory for reruns because unchanged states are deliberately deduplicated.
+
+### Reproduce the frozen Race 5 fixed-cutoff analysis
+
+```bash
+cd 04_Money_Flow_Prototype
+python3 analyze_money_flow.py \
+  --raw validation/live_20261129/race_5_raw.jsonl \
+  --schedule validation/live_20261129/race_schedule.json \
+  --races 5 \
+  --output-dir race_5_analysis_rebuilt
+```
+
+The output directory must be new. The saved CSVs were exactly regenerated during validation; regenerated metadata differs only in its generation timestamp.
 
 ### Perform one read-only live request
 

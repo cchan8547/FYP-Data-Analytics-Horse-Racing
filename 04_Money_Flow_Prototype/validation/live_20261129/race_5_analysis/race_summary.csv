@@ -1,0 +1,2 @@
+meeting_date,venue,race_no,scheduled_start,raw_record_count,valid_state_count,selected_cutoff_count,coverage_complete,first_selected_cutoff,last_selected_cutoff,first_observed_at_utc,last_observed_at_utc,first_pool_investment,last_pool_investment,pool_investment_change,pool_investment_change_percent,last_pool_closure_relative,negative_runner_intervals,quality_flags
+2026-11-29,ST,5,2026-11-29T15:05:00+08:00,16,16,5,1,15,0,2026-11-29T06:48:53.813Z,2026-11-29T07:04:46.729Z,4816135.0,7751105.0,2934970.0,60.94035985286957,0.014163771289138101,0,ODDS_CONVENTION_UNVERIFIED

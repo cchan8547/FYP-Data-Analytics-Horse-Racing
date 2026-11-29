@@ -1,6 +1,6 @@
 HKJC money-flow prototype validation
 Python: Python 3.12.12
-UTC test time: 2026-11-23T10:54:41Z
+UTC test time: 2026-11-29T07:27:10Z
 
 test_empty_presale_market_is_not_fabricated (test_money_flow.MoneyFlowTests.test_empty_presale_market_is_not_fabricated) ... ok
 test_included_fixture_is_explicitly_synthetic (test_money_flow.MoneyFlowTests.test_included_fixture_is_explicitly_synthetic) ... ok
@@ -17,8 +17,11 @@ test_source_timestamp_mismatch (test_money_flow.MoneyFlowTests.test_source_times
 test_stale_source_timestamp (test_money_flow.MoneyFlowTests.test_stale_source_timestamp) ... ok
 test_ten_million_example (test_money_flow.MoneyFlowTests.test_ten_million_example) ... ok
 test_unchanged_derived_state_is_deduplicated (test_money_flow.MoneyFlowTests.test_unchanged_derived_state_is_deduplicated) ... ok
+test_analysis_preserves_negative_implied_flow (test_money_flow_analysis.FixedCutoffAnalysisTests.test_analysis_preserves_negative_implied_flow) ... ok
+test_cutoff_selection_never_uses_future_observation (test_money_flow_analysis.FixedCutoffAnalysisTests.test_cutoff_selection_never_uses_future_observation) ... ok
+test_cutoff_selection_rejects_excessively_old_observation (test_money_flow_analysis.FixedCutoffAnalysisTests.test_cutoff_selection_rejects_excessively_old_observation) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.021s
+Ran 18 tests in 0.014s
 
 OK

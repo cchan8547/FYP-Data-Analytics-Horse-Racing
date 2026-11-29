@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-11-29T07:27:11.061Z",
+  "analysis_status": "COMPLETE_REQUESTED_CUTOFFS",
+  "caveat": "Market-implied stake allocations reconstructed from WIN odds and pool investment; not ticket-level transactions, bettor identities, bet counts, or evidence of 'smart money'.",
+  "inputs": [
+    {
+      "path": "validation/live_20261129/race_5_raw.jsonl",
+      "sha256": "dcaabe165fb9f1f5da0a505567c769afb297291ec4fe5af99e8d57312687d4f1",
+      "record_count": 16,
+      "bytes_read": 35381
+    }
+  ],
+  "schedule": {
+    "path": "validation/live_20261129/race_schedule.json",
+    "sha256": "b141feec4283a4596db3a4645e00f2230d68ab60d3b24ab32e17e52c5cc2cb34",
+    "source_url": "https://racingnews.hkjc.com/english/2026/11/23/race-times-sunday-29-november-2026/"
+  },
+  "parameters": {
+    "payout_rate": 0.825,
+    "cutoff_minutes_to_off": [
+      15,
+      10,
+      5,
+      1,
+      0
+    ],
+    "max_cutoff_age_seconds": 120.0,
+    "max_source_gap_seconds": 120.0,
+    "stale_after_seconds": 300.0,
+    "closure_tolerance": 0.2
+  },
+  "race_summaries": [
+    {
+      "meeting_date": "2026-11-29",
+      "venue": "ST",
+      "race_no": 5,
+      "scheduled_start": "2026-11-29T15:05:00+08:00",
+      "raw_record_count": 16,
+      "valid_state_count": 16,
+      "selected_cutoff_count": 5,
+      "coverage_complete": 1,
+      "quality_flags": "ODDS_CONVENTION_UNVERIFIED",
+      "first_selected_cutoff": 15,
+      "last_selected_cutoff": 0,
+      "first_observed_at_utc": "2026-11-29T06:48:53.813Z",
+      "last_observed_at_utc": "2026-11-29T07:04:46.729Z",
+      "first_pool_investment": 4816135.0,
+      "last_pool_investment": 7751105.0,
+      "pool_investment_change": 2934970.0,
+      "pool_investment_change_percent": 60.94035985286957,
+      "last_pool_closure_relative": 0.014163771289138101,
+      "negative_runner_intervals": 0
+    }
+  ],
+  "interpretation_warnings": [
+    "Scheduled starts are used for fixed cutoffs; they are not asserted actual off times.",
+    "Odds/dividend rounding, withdrawals, refunds, stale observations and timestamp mismatch can distort estimates.",
+    "Negative implied flow is retained and must not automatically be interpreted as money leaving a runner.",
+    "The default live-data warning ODDS_CONVENTION_UNVERIFIED remains unless independently resolved.",
+    "These outputs do not establish predictive improvement or betting profitability."
+  ]
+}

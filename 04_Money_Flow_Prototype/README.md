@@ -9,15 +9,15 @@
 - 輸出是 **market-implied stake allocation（市場隱含注額）**，不是真實注單交易紀錄。
 - 無法由此識別投注者、注單數目、每張注單金額或所謂「精明錢」。
 - 預設派彩率 `0.825` 是本地 WIN 彩池近似公式的可設定假設；使用前應核對研究期間適用的官方規則。
-- 即時 `oddsValue` 的實際賠率口徑仍須在開售市場中，與官方頁面及最終派彩對照。非模擬數據預設帶有 `ODDS_CONVENTION_UNVERIFIED` 警告。
-- 目前只完成公開查詢及售前空白回應的實測；**尚未取得活躍賽日的真實資金流結果**。
+- 2026-11-29 沙田第 5 場已完成首次活躍市場核對：最後 `STOP_SELL` 快照的 10 匹馬 `oddsValue` 與官方結果頁 **Win Odds** 全部數值一致，完成單場顯示賠率欄位驗證。官方頁同時顯示 9 號馬 Win Odds 11、WIN 派彩 HK$112.50，因此顯示賠率仍只是注額反推公式的近似輸入，不等於精確 `dividend / 10`。其他未核實賽事繼續預設帶有 `ODDS_CONVENTION_UNVERIFIED` 警告。
+- 已取得活躍賽日真實資料，並完成第 5 場 T-15、T-10、T-5、T-1 及預定 T0 的無前視資金流估算；這不是預測改善或投注獲利證據。詳見 `validation/live_20261129/RACE_5_VALIDATION.md`。
 
 ## 1. 快速開始
 
 需要 Python 3.10 或以上；離線計算只使用標準庫，即時收集需要 `requests`。
 
 ```bash
-cd HKJC_Money_Flow_Prototype
+cd 04_Money_Flow_Prototype
 python3 -m pip install -r requirements.txt
 ```
 
@@ -201,21 +201,52 @@ python3 hkjc_money_flow.py offline \
 
 ## 7. 研究使用前的必要驗證
 
-1. 在活躍賽日同時保存公開頁面截圖、GraphQL 賠率、investment 與來源時間，確認 `oddsValue` 是否為「每 HK$1 包括本金的十進制回報」。必要時才調整 `--odds-divisor`，不能用換算掩蓋口徑差異。
-2. 對照多個時間點的官方 WIN 頁面，檢查 `lastUpdateTime`、捨入、最低賠率及更新延遲。
+1. 2026-11-29 第 5 場已保存公開頁面、GraphQL 賠率、investment、來源時間及結果頁派彩作首場對照；後續仍需在更多比賽確認 `oddsValue` 是否為「每 HK$1 包括本金的十進制回報」。必要時才調整 `--odds-divisor`，不能用換算掩蓋口徑差異。
+2. 繼續對照多場、多個時間點的官方 WIN 頁面，檢查 `lastUpdateTime`、顯示精度、派彩捨入、最低賠率及更新延遲。第 5 場已保存最初 `Unofficial Dividends` 及其後移除該標籤的兩個版本，派彩及 Win Odds 維持不變；10 匹馬的原始賠率與官方 Win Odds 完全一致，但不可把單場結果自動外推至所有賽事，也不可把顯示賠率當成精確派彩換算值。
 3. 記錄退出馬匹、退款、合併彩池及停止銷售狀態；不要把負流量直接解讀為資金撤出。
 4. 固定一個賽前截止時間，只用當時已可觀察的快照建立特徵；市場基準也必須使用同一截止時間。
 5. 最終派彩可用於賽後結算，但不代表該派彩對應的賠率在較早截止時間已可投注。
 6. 在完成上述驗證前，不要把這些估算加入現有預測模型，也不要用作投注依據。
 
-## 8. 目錄
+## 8. 固定賽前 cutoff 分析
+
+`analyze_money_flow.py` 直接讀取 collector 的原始 JSONL，按官方**預定開跑時間**選取 T-15、T-10、T-5、T-1 及 T-0 快照。每個 cutoff 只可使用觀察時間不遲於該 cutoff 的資料，預設觀察年齡上限為 120 秒；不使用最終派彩或任何賽後資料。
+
+先保存官方賽期為 JSON（實例見 `validation/live_20261129/race_schedule.json`），再執行：
+
+```bash
+python3 analyze_money_flow.py \
+  --raw validation/live_20261129/race_5_raw.jsonl \
+  --schedule validation/live_20261129/race_schedule.json \
+  --races 5 \
+  --output-dir race_5_analysis_rebuilt
+```
+
+輸出目錄必須是新的，避免覆寫既有估算。主要檔案：
+
+| 檔案 | 用途 |
+|---|---|
+| `cutoff_race_snapshots.csv` | 每個預定 cutoff 的實際觀察時間、彩池、同步差距、閉合誤差及缺數狀態。 |
+| `cutoff_runner_money_flow.csv` | 每匹馬在各 cutoff 的賠率、隱含注額、份額及相鄰 cutoff 變化。 |
+| `race_summary.csv` | 每場覆蓋率、首尾彩池變化、負流量區間數及資料品質警告。 |
+| `analysis_metadata.json` | 輸入位元組快照的 SHA-256、參數、覆蓋狀態及解讀限制。 |
+| `analysis_summary.md` | 可閱讀的首尾 cutoff 比較；不是投注建議或預測改善證據。 |
+
+預定開跑時間不等於實際開跑或停止銷售時間。第 5 場實測在預定 15:05 後仍觀察到 `START_SELL`，直至 15:11:33 才首次觀察到 `STOP_SELL`；因此預定 T0 只能稱為固定特徵 cutoff。若分析未完成所有 cutoff，`analysis_status` 會是 `PARTIAL_OR_MISSING_CUTOFFS`，不可當成完整賽前結果。原始 JSONL 永遠是稽核依據；上述 CSV、JSON 及 Markdown 均為可分開重算的衍生資料。
+
+已完成實例位於 `validation/live_20261129/race_5_analysis/`。`race_5_final_validation_raw.jsonl` 是預定 T0 之後的銷售狀態驗證資料，絕不會加入固定 cutoff 特徵；`race_5_dividend_validation.json` 與 `RACE_5_VALIDATION.md` 記錄派彩差異、證據雜湊及尚未解決的限制。
+
+## 9. 目錄
 
 ```text
 hkjc_money_flow.py                 主程式、公開查詢、計算與輸出
+analyze_money_flow.py              固定賽前 cutoff 重算、品質檢查與摘要
 examples/synthetic_snapshots.json  明確標示的模擬輸入
 example_output/                    完整模擬輸出
 validation/live_smoke/             真實公開查詢的售前空白回應，不是活躍市場
+validation/live_20261129/          2026-11-29 沙田活躍市場原始證據與衍生分析
 tests/test_money_flow.py           公式、異常輸入、去重與重新啟動測試
+tests/test_money_flow_analysis.py  cutoff 無前視、過舊快照及負流量測試
 TEST_RESULTS.txt                   本次測試紀錄
 requirements.txt                   即時收集依賴
 ```

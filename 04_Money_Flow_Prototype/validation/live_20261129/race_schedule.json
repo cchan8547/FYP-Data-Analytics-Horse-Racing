@@ -1,0 +1,22 @@
+{
+  "meeting_date": "2026-11-29",
+  "venue": "ST",
+  "timezone": "Asia/Hong_Kong",
+  "source": "HKJC Racing News",
+  "source_url": "https://racingnews.hkjc.com/english/2026/11/23/race-times-sunday-29-november-2026/",
+  "schedule_retrieved_at_utc": "2026-11-29T06:47:00Z",
+  "schedule_note": "Scheduled starts, not observed actual off times. Fixtures and race times may change.",
+  "races": [
+    {"race_no": 1, "scheduled_start": "2026-11-29T12:45:00+08:00"},
+    {"race_no": 2, "scheduled_start": "2026-11-29T13:15:00+08:00"},
+    {"race_no": 3, "scheduled_start": "2026-11-29T13:45:00+08:00"},
+    {"race_no": 4, "scheduled_start": "2026-11-29T14:15:00+08:00"},
+    {"race_no": 5, "scheduled_start": "2026-11-29T15:05:00+08:00"},
+    {"race_no": 6, "scheduled_start": "2026-11-29T15:35:00+08:00"},
+    {"race_no": 7, "scheduled_start": "2026-11-29T16:05:00+08:00"},
+    {"race_no": 8, "scheduled_start": "2026-11-29T16:40:00+08:00"},
+    {"race_no": 9, "scheduled_start": "2026-11-29T17:10:00+08:00"},
+    {"race_no": 10, "scheduled_start": "2026-11-29T17:45:00+08:00"},
+    {"race_no": 11, "scheduled_start": "2026-11-29T18:20:00+08:00"}
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "artifact_type": "derived_post_race_validation_not_used_in_fixed_cutoff_features",
+  "created_at_utc": "2026-11-29T07:19:49.053696Z",
+  "meeting_date": "2026-11-29",
+  "venue": "ST",
+  "race_no": 5,
+  "official_results_url": "https://racing.hkjc.com/en-us/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=5",
+  "official_page_capture_status": "FINAL_CAPTURE_HAS_NO_UNOFFICIAL_DIVIDENDS_LABEL",
+  "winner_runner_no": "9",
+  "winner_name": "JUMBO TREASURE",
+  "win_dividend_hkd_per_10": 112.5,
+  "dividend_implied_gross_decimal_return_per_1": 11.25,
+  "first_observed_stop_sell": {
+    "record_id": "live-97f6a4b9-1fea-4f13-ad07-db83f39c64e0",
+    "observed_at_utc": "2026-11-29T07:11:33.035Z",
+    "odds_source_time_utc": "2026-11-29T07:11:15.557Z",
+    "pool_source_time_utc": "2026-11-29T07:11:15.557Z",
+    "pool_id": "MTG_20261129_0001WIN5",
+    "pool_investment_hkd": 22344300.0,
+    "raw_winner_odds_value": "11",
+    "winner_decimal_odds_used_provisionally": 11.0,
+    "pool_closure_relative": 0.010953377504848118,
+    "quality_flags": [
+      "NOT_SELLING_AT_OBSERVATION",
+      "ODDS_CONVENTION_UNVERIFIED"
+    ]
+  },
+  "last_observed_start_sell": {
+    "record_id": "live-7186bd01-87a9-4819-9750-89e857427042",
+    "observed_at_utc": "2026-11-29T07:10:24.292Z",
+    "pool_investment_hkd": 20646268.0
+  },
+  "comparison": {
+    "raw_odds_minus_dividend_implied_decimal": -0.25,
+    "relative_difference_vs_dividend_implied_decimal": -0.022222222222222223,
+    "raw_odds_implied_winner_stake_hkd": 1675822.5,
+    "dividend_implied_winner_stake_hkd": 1638582.0,
+    "interpretation": "The official results page itself displays WIN odds 11 and a HK$112.50 dividend per HK$10. Thus 11 versus 11.25 is an official displayed-odds/dividend difference, not a GraphQL field mismatch. Displayed odds remain an approximation for stake reconstruction."
+  },
+  "scheduled_t0_vs_observed_close": {
+    "scheduled_start": "2026-11-29T15:05:00+08:00",
+    "scheduled_t0_observation_at_utc": "2026-11-29T07:04:46.729Z",
+    "scheduled_t0_pool_investment_hkd": 7751105.0,
+    "first_stop_sell_pool_investment_hkd": 22344300.0,
+    "pool_difference_hkd": 14593195.0,
+    "pool_difference_percent_vs_scheduled_t0": 188.27244631571887,
+    "interpretation": "Scheduled T0 is a fixed pre-race feature cutoff, not the final market state or an asserted actual off time."
+  },
+  "semantic_validation_conclusion": "RACE_SPECIFIC_DISPLAYED_WIN_ODDS_MATCHED_ALL_10_RUNNERS",
+  "global_odds_convention_warning_remains": true,
+  "predictive_or_profitability_claim": false,
+  "evidence_files": [
+    {
+      "path": "validation/live_20261129/race_5_raw.jsonl",
+      "bytes": 35381,
+      "sha256": "dcaabe165fb9f1f5da0a505567c769afb297291ec4fe5af99e8d57312687d4f1"
+    },
+    {
+      "path": "validation/live_20261129/race_5_raw_extraction_metadata.json",
+      "bytes": 752,
+      "sha256": "f60adf896c3859e306c7d8479b2e455b366d8ebd49d63f80700520453ae32e30"
+    },
+    {
+      "path": "validation/live_20261129/race_5_final_validation_raw.jsonl",
+      "bytes": 17746,
+      "sha256": "34478b8a922e540215cc11c5cdcfa193dc4c04a86132d530cedeb2e52d33f221"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_unofficial_raw.html",
+      "bytes": 220326,
+      "sha256": "2b49faf209b332745f6a17eb858fdb55ece6537a92add1d9f3f8ed7170aab51d"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_unofficial_browser_text.txt",
+      "bytes": 5237,
+      "sha256": "32e6b7953f202315e9d2af2705b16c8f9ea3787532519d022f936a7c3126ab4c"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_unofficial_browser.png",
+      "bytes": 177526,
+      "sha256": "3146a8b543ebde8097ed84cb27cb82cb73674d7fb0575049a7b97d701e615f41"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_raw.html",
+      "bytes": 243938,
+      "sha256": "ab77e0fa31c3b479d51ed8dea29f2fdf55361b0ad566896a117561841d03e760"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_browser_text.txt",
+      "bytes": 6089,
+      "sha256": "e83e60b70c89b6ea5a40485d1d7d85f1609f68c4182ab002ce35bc4bdcb8200b"
+    },
+    {
+      "path": "validation/live_20261129/race_5_results_browser.png",
+      "bytes": 213954,
+      "sha256": "7f1a53ecbc6b6b91ce32ce8f741f3d0ffb78118b09fa41f6c8fcf926306f074a"
+    },
+    {
+      "path": "validation/live_20261129/race_schedule.json",
+      "bytes": 1147,
+      "sha256": "b141feec4283a4596db3a4645e00f2230d68ab60d3b24ab32e17e52c5cc2cb34"
+    },
+    {
+      "path": "validation/live_20261129/racecard_r5_raw.html",
+      "bytes": 192239,
+      "sha256": "8a1457b1466368a7dff752ea4bd7099a9d4ccdbdef7e12e081da3fe01033c47b"
+    },
+    {
+      "path": "validation/live_20261129/racecard_r5_browser_text.txt",
+      "bytes": 4343,
+      "sha256": "590bf0777c1c7fe87a52fd1f8d33cd166919f200e6268ad1bbce9f04eb13e505"
+    },
+    {
+      "path": "validation/live_20261129/racecard_r5_browser.png",
+      "bytes": 162025,
+      "sha256": "eced02320c7208fcaf97f63bbd688375a65621d8bac002b0d1c78e5d086c5836"
+    }
+  ],
+  "updated_at_utc": "2026-11-29T07:24:26.879452Z",
+  "initial_page_capture_status": "UNOFFICIAL_DIVIDENDS_LABEL_AT_INITIAL_CAPTURE",
+  "official_page_capture_history": {
+    "initial_results_page_loaded_at_utc": "2026-11-29T07:17:46.624Z",
+    "final_results_page_reloaded_at_utc": "2026-11-29T07:22:20.547Z",
+    "win_dividend_unchanged_between_captures": true,
+    "interpretation": "The later HKJC results-page capture no longer displayed the Unofficial Dividends label and showed the same WIN dividend."
+  },
+  "official_win_odds_validation": {
+    "source": "HKJC official results page Win Odds column, final capture without Unofficial Dividends label",
+    "official_runner_count": 10,
+    "raw_runner_count": 10,
+    "exact_numeric_match_count": 10,
+    "all_runners_exact_numeric_match": true,
+    "runners": [
+      {
+        "runner_no": "1",
+        "raw_odds_value": "8.0",
+        "raw_numeric_odds": 8.0,
+        "official_results_win_odds": 8.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "2",
+        "raw_odds_value": "50",
+        "raw_numeric_odds": 50.0,
+        "official_results_win_odds": 50.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "3",
+        "raw_odds_value": "10",
+        "raw_numeric_odds": 10.0,
+        "official_results_win_odds": 10.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "4",
+        "raw_odds_value": "3.9",
+        "raw_numeric_odds": 3.9,
+        "official_results_win_odds": 3.9,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "5",
+        "raw_odds_value": "15",
+        "raw_numeric_odds": 15.0,
+        "official_results_win_odds": 15.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "6",
+        "raw_odds_value": "15",
+        "raw_numeric_odds": 15.0,
+        "official_results_win_odds": 15.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "7",
+        "raw_odds_value": "42",
+        "raw_numeric_odds": 42.0,
+        "official_results_win_odds": 42.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "8",
+        "raw_odds_value": "5.5",
+        "raw_numeric_odds": 5.5,
+        "official_results_win_odds": 5.5,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "9",
+        "raw_odds_value": "11",
+        "raw_numeric_odds": 11.0,
+        "official_results_win_odds": 11.0,
+        "numeric_exact_match": true
+      },
+      {
+        "runner_no": "10",
+        "raw_odds_value": "3.4",
+        "raw_numeric_odds": 3.4,
+        "official_results_win_odds": 3.4,
+        "numeric_exact_match": true
+      }
+    ],
+    "interpretation": "For this race, raw oddsValue is validated as the official displayed WIN odds. This does not make displayed odds an exact dividend/10 return and does not validate other races automatically."
+  },
+  "race_specific_displayed_win_odds_validated": true
+}
