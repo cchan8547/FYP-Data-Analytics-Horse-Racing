@@ -1,0 +1,115 @@
+{
+  "upgrade": "Rolling-origin evaluation and market-anchored shrinkage",
+  "baseline_files_modified": false,
+  "seasons": [
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2024/25",
+    "2025/26"
+  ],
+  "rolling_validation_seasons": [
+    "2022/23",
+    "2023/24",
+    "2024/25"
+  ],
+  "shrinkage": {
+    "formula": "softmax(log(q) + gamma * (log(p) - log(q)))",
+    "gamma_bounds": [
+      0.0,
+      1.0
+    ],
+    "pooled_gamma_fitted_on_rolling_predictions_through_2024_25": 0.0,
+    "test_outcomes_used_to_fit_gamma": false
+  },
+  "rolling_folds": [
+    {
+      "fold": "fold_1",
+      "development_seasons": [
+        "2021/22"
+      ],
+      "outer_validation_season": "2022/23",
+      "inner_training_races": 667,
+      "inner_validation_races": 167,
+      "outer_validation_races": 834,
+      "penalty": 0.1,
+      "model_temperature": 1.2312438872673976,
+      "market_temperature": 1.1803140292731993,
+      "inner_validation_gamma": 0.25945406246067854,
+      "development_max_race_order": 835,
+      "validation_min_race_order": 836
+    },
+    {
+      "fold": "fold_2",
+      "development_seasons": [
+        "2021/22",
+        "2022/23"
+      ],
+      "outer_validation_season": "2023/24",
+      "inner_training_races": 834,
+      "inner_validation_races": 834,
+      "outer_validation_races": 830,
+      "penalty": 0.01,
+      "model_temperature": 0.969470044889181,
+      "market_temperature": 0.8865437814621034,
+      "inner_validation_gamma": 0.06758578160864344,
+      "development_max_race_order": 1670,
+      "validation_min_race_order": 1671
+    },
+    {
+      "fold": "fold_3",
+      "development_seasons": [
+        "2021/22",
+        "2022/23",
+        "2023/24"
+      ],
+      "outer_validation_season": "2024/25",
+      "inner_training_races": 1668,
+      "inner_validation_races": 830,
+      "outer_validation_races": 847,
+      "penalty": 0.001,
+      "model_temperature": 1.0343526028418437,
+      "market_temperature": 0.9350813769995002,
+      "inner_validation_gamma": 0.23848997296955798,
+      "development_max_race_order": 2501,
+      "validation_min_race_order": 2502
+    }
+  ],
+  "final_interim_model": {
+    "training_seasons": [
+      "2021/22",
+      "2022/23",
+      "2023/24"
+    ],
+    "validation_season": "2024/25",
+    "test_season": "2025/26",
+    "penalty": 0.01,
+    "model_temperature": 1.0026031223320988,
+    "market_temperature": 0.9197671440287634,
+    "penalty_trials": [
+      {
+        "penalty": 0.0001,
+        "validation_log_loss": 2.0024897961792427
+      },
+      {
+        "penalty": 0.001,
+        "validation_log_loss": 2.0023513206157992
+      },
+      {
+        "penalty": 0.01,
+        "validation_log_loss": 2.00168545507575
+      },
+      {
+        "penalty": 0.1,
+        "validation_log_loss": 2.0133873371807884
+      }
+    ]
+  },
+  "baseline_reproduction_check": {
+    "reproduced": true,
+    "selected_penalty": 0.01,
+    "max_absolute_prediction_difference": 1.0030154484752529e-10,
+    "absolute_log_loss_difference": 1.2532197501968767e-12
+  },
+  "interpretation": "The 2025/26 shrinkage evaluation is interim hold-out evidence, not a confirmed future result or proof of market superiority. A genuinely new period is required for subsequent confirmatory claims. Final archived odds still do not establish betting executability."
+}
