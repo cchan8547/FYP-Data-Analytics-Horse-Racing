@@ -63,7 +63,7 @@ Combined LightGBM & Top-one rate & $-0.116$ pp & $[-2.191,+2.050]$ pp \\
 \section{Reproducibility Guide}\label{app:reproduction}
 The source package separates collection, analysis, visualization, and reporting. The \texttt{data/} directory contains fixture, raw race, raw runner, coverage, manifest, and engineered-panel files; \texttt{results/} contains every table used in the report; and \texttt{figures/} contains the rendered ECharts images. The \texttt{report/} directory contains the split \LaTeX{} files and bibliography. Original compressed HTML pages are retained in the working archive but are not required to rerun the analysis from the included raw CSV files.
 
-The principal reproduction commands are shown below. Collection requires network access and should be run only when refreshing the source data. Analysis and figure generation can run from the included data files. Compiling from \texttt{report/} preserves the relative path to \texttt{figures/}. Package versions and operating-system details should be recorded in the final archive before submission.
+The principal reproduction commands are shown below. Collection requires network access and should be run only when refreshing the source data. Analysis and figure generation can run from the included data files. Compiling from \texttt{report/} preserves the relative path to \texttt{figures/}. Package versions and operating-system details should be recorded in the reproducibility archive before public release.
 
 \begin{verbatim}
 # Optional: refresh official data (network required)
@@ -74,6 +74,10 @@ python3 scripts/analyze.py
 
 # Render static ECharts figures
 python3 scripts/make_figures.py
+
+# Run privacy tests and the public-content audit
+python3 -m unittest discover -s tests -v
+python3 scripts/privacy_audit.py
 
 # Compile the report from the report directory
 cd report
