@@ -98,7 +98,7 @@ elements:
   - elementId: source
     elementType: text
     bounds: [48, 509, 760, 14]
-    content: {style: "$source", wrap: false, text: "Source: capstone interim analysis; empirical status as of 19 November 2026."}
+    content: {style: "$source", wrap: false, text: "Source: public research analysis; empirical status as of 19 November 2026."}
   - elementId: page-no
     elementType: text
     bounds: [874, 506, 38, 18]
