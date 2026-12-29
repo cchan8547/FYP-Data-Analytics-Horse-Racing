@@ -47,7 +47,7 @@ Processed 4500/4703; races=4031; runners=49247; errors=0
 Processed 4600/4703; races=4122; runners=50378; errors=0
 Processed 4700/4703; races=4214; runners=51553; errors=0
 Processed 4703/4703; races=4214; runners=51553; errors=0
-/mnt/agents/output/Horse_Racing_FYP/scripts/collect_hkjc.py:237: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+02_Analysis_Project/scripts/collect_hkjc.py:237: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   "retrieved_utc": datetime.utcnow().isoformat() + "Z",
 {
   "retrieved_utc": "2026-11-19T05:39:46.460670Z",

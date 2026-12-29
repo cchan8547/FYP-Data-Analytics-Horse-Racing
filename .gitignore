@@ -22,6 +22,14 @@ reprocessed_data/
 02_Analysis_Project/report/*.lof
 02_Analysis_Project/report/*.lot
 02_Analysis_Project/report/*.blg
+02_Analysis_Project/report/main.pdf
+
+# Public-source builds and large reproducible upgrade vectors
+01_Report/*.pdf
+03_Presentation/*.pptx
+03_Presentation/preview/
+02_Analysis_Project/results/semester2_upgrade/rolling_origin_predictions.csv
+02_Analysis_Project/results/semester2_upgrade/shrinkage_test_predictions.csv
 
 # Local secrets and OS/editor files
 .env
