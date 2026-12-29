@@ -41,7 +41,7 @@ elements:
   - elementId: next-label
     elementType: text
     bounds: [665, 184, 247, 20]
-    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1, wrap: false, text: "FINAL-STAGE PRIORITIES"}
+    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1, wrap: false, text: "RESEARCH PRIORITIES"}
   - elementId: next
     elementType: text
     bounds: [665, 218, 247, 199]
@@ -50,10 +50,10 @@ elements:
       color: "#E7EEF1"
       lineHeight: 1.35
       text: |
-        <p>Rolling-origin evaluation across successive periods</p>
+        <p><strong>Completed:</strong> rolling origins and market shrinkage; pooled gamma = 0</p>
         <p style="margin-top:10px">Longer histories and explicit non-finish indicators</p>
-        <p style="margin-top:10px">Timestamped prices, information cutoff, and slippage scenarios</p>
-        <p style="margin-top:10px">A small prespecified model and feature-ablation study</p>
+        <p style="margin-top:10px">Timestamped prices, fixed cutoffs, and slippage scenarios</p>
+        <p style="margin-top:10px">A small prespecified learner and feature-ablation study</p>
   - {elementId: closing-rule, elementType: shape, bounds: [56, 459, 856, 1], shapeName: rect, fill: {type: solid, color: "#557488"}}
   - elementId: questions
     elementType: text
@@ -62,4 +62,4 @@ elements:
   - elementId: backup-note
     elementType: text
     bounds: [660, 484, 252, 18]
-    content: {fontSize: 11, color: "#B8C8CF", align: [right, middle], wrap: false, text: "Four evidence slides follow for Q&A  ·  10 / 14"}
+    content: {fontSize: 11, color: "#B8C8CF", align: [right, middle], wrap: false, text: "Five evidence slides follow for Q&A  ·  10 / 15"}

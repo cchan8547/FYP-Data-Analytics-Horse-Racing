@@ -1,0 +1,63 @@
+pageType: content
+background: {type: solid, color: "$paper"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [48, 18, 480, 18]
+    content: {fontSize: 10, color: "$grey", bold: true, letterSpacing: 1.2, wrap: false, text: "BACKUP 5 / ROLLING-ORIGIN UPGRADE"}
+  - elementId: title
+    elementType: text
+    bounds: [48, 43, 830, 43]
+    content: {style: "$title", wrap: false, text: "Rolling-origin evaluation selects the market fallback"}
+  - {elementId: header-rule, elementType: shape, bounds: [48, 96, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: rolling-table
+    elementType: table
+    bounds: [48, 123, 864, 190]
+    columnWidths: [0.24, 0.19, 0.22, 0.20, 0.15]
+    rowHeights: [0.25, 0.25, 0.25, 0.25]
+    style: "$metrics"
+    rows:
+      - - {text: "Outer validation"}
+        - {text: "Market log loss"}
+        - {text: "Combined Logit"}
+        - {text: "Shrinkage"}
+        - {text: "Fold gamma"}
+      - - {text: "2022/23"}
+        - {text: "1.987697"}
+        - {text: "2.024963"}
+        - {text: "1.993745"}
+        - {text: "0.259454"}
+      - - {text: "2023/24"}
+        - {text: "2.020817"}
+        - {text: "2.027578"}
+        - {text: "2.020477"}
+        - {text: "0.067586"}
+      - - {text: "2024/25"}
+        - {text: "1.988741"}
+        - {text: "2.002172"}
+        - {text: "1.990301"}
+        - {text: "0.238490"}
+  - {elementId: finding-box, elementType: shape, bounds: [48, 340, 864, 114], shapeName: roundRect, adjustments: [10000], fill: {type: solid, color: "#DCEEE8"}, border: {style: solid, width: 1, color: "$teal"}}
+  - elementId: finding
+    elementType: text
+    bounds: [72, 354, 816, 90]
+    content:
+      fontSize: 16
+      color: "$ink"
+      lineHeight: 1.28
+      text: |
+        <p><strong>Pooled gamma = 0.</strong> Rolling results show no stable incremental information.</p>
+        <p>The untouched 2025/26 candidate falls back to the calibrated market (log loss <strong>2.032094</strong>).</p>
+  - elementId: caution
+    elementType: text
+    bounds: [48, 468, 864, 23]
+    content: {fontSize: 12, color: "$grey", wrap: false, text: "Interim evidence only; no claim of market superiority or betting executability is made."}
+  - {elementId: footer-rule, elementType: shape, bounds: [48, 499, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: source
+    elementType: text
+    bounds: [48, 509, 760, 14]
+    content: {style: "$source", wrap: false, text: "Source: results/semester2_upgrade/rolling_origin_metrics.csv and shrinkage_test_metrics.csv."}
+  - elementId: page-no
+    elementType: text
+    bounds: [48, 506, 38, 18]
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "15 / 15"}
