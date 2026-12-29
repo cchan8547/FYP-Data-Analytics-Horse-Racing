@@ -1,17 +1,16 @@
 # Data Analytics for Horse Racing — Public Project Guide
 
 - **Repository visibility:** Public
-- **Research scope:** Hong Kong horse-racing probability prediction, WIN-betting evaluation, and timestamped money-flow research
+- **Research scope:** Hong Kong horse-racing probability prediction, WIN-betting evaluation, rolling-origin model assessment, and timestamped money-flow research
 - **Public edition:** Personal identity, academic administration material, and assistant-directed handover notes have been removed. Research methods, empirical results, source provenance, and reproducible code are retained.
-- **Branch status:** This branch preserves the frozen baseline. Rolling-origin and shrinkage work remains in pull request #1.
 
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `02_Analysis_Project/` | Official-data panel, collection and analysis scripts, result tables, figures, and privacy tests. |
+| `02_Analysis_Project/` | Official-data panel, collection and analysis scripts, result tables, figures, tests, and the rolling-origin upgrade. |
 | `02_Analysis_Project/report/` | Split LaTeX source and bibliography for the anonymized public research report. |
-| `03_Presentation/` | Editable public `.pptd` presentation, page sources, and chart assets. The deck includes ten main slides and four evidence slides. |
+| `03_Presentation/` | Editable public `.pptd` presentation, page sources, and chart assets. The deck includes ten main slides and five evidence slides. |
 | `04_Money_Flow_Prototype/` | Read-only public odds/pool collector, offline processing, synthetic example, validation evidence, and tests. |
 | `FILE_MANIFEST.csv` | File sizes and SHA-256 hashes for integrity verification. |
 
@@ -31,7 +30,7 @@ The single-winner modeling sample contains 4,207 races and 51,068 starters at 44
 
 The main trained candidate is **Combined Conditional Logit**. Within-race softmax converts runner scores into probabilities summing to one per race. Fundamental models exclude odds; combined models add market information. Entity–race histories are chronologically shifted to prevent same-race leakage, and temperature scaling is fitted on validation predictions only.
 
-## Frozen baseline findings
+## Frozen interim findings
 
 | Model | Test log loss | Test top-one strike rate |
 |---|---:|---:|
@@ -46,11 +45,23 @@ Combined Logit is approximately market-comparable in the test sample, but its pa
 
 The simulated value rule uses expected value `p × decimal_odds − 1`, a threshold above 0.05, an odds cap of 30, at most one selection per race, and a flat HK$10 stake. The Combined Logit rule records 127 bets, HK$91 profit, and ROI +7.17%, with a 95% ROI interval of [−49.56%, +77.19%]. This small, highly uncertain sample does not establish robust profitability. Threshold-grid exploration is exploratory, not a prespecified betting rule.
 
-## Research upgrade in review
+## Rolling-origin and market-shrinkage upgrade
 
-[Pull request #1](https://github.com/cchan8547/FYP-Data-Analytics-Horse-Racing/pull/1) contains the separate rolling-origin and market-anchored shrinkage implementation, tests, and result artifacts. Keep its chronology and baseline-reproduction checks intact when reviewing or extending that work. Its findings are not represented as merged results on this baseline branch.
+`02_Analysis_Project/scripts/semester2_upgrade.py` adds three expanding-window evaluations with chronological inner validation. The shrinkage candidate is:
 
-Remaining analytical priorities include broader temporal validation, targeted feature sensitivity checks, longer historical coverage, explicit non-finish mechanisms, and timestamped execution scenarios. New confirmatory claims require chronologically frozen rules and genuinely new data.
+```text
+softmax(log(q) + gamma × (log(p) − log(q)))
+```
+
+Here `q` is the calibrated market probability, `p` is the calibrated Combined Logit probability, and `gamma` lies in `[0, 1]`. The pooled weight is fitted only on rolling out-of-sample predictions through 2024/25.
+
+| Outer validation | Market log loss | Combined Logit | Shrinkage | Fold gamma |
+|---|---:|---:|---:|---:|
+| 2022/23 | 1.987697 | 2.024963 | 1.993745 | 0.259454 |
+| 2023/24 | 2.020817 | 2.027578 | 2.020477 | 0.067586 |
+| 2024/25 | 1.988741 | 2.002172 | 1.990301 | 0.238490 |
+
+The rolling predictions jointly select **pooled gamma = 0**. The 2025/26 shrinkage candidate therefore falls back exactly to the calibrated market. Stable incremental information has not been established. This remains interim evidence rather than a confirmed future result, and final archived odds do not establish betting executability.
 
 ## Money-flow extension
 
@@ -66,17 +77,18 @@ These are market-implied allocations, not ticket-level transactions or evidence 
 
 ## Reproduce
 
-### Baseline analysis
+### Baseline and upgrade analysis
 
 ```bash
 cd 02_Analysis_Project
 python3 -m pip install -r requirements.txt
 python3 scripts/analyze.py
 python3 scripts/make_figures.py
+python3 scripts/semester2_upgrade.py --bootstrap 5000
 python3 -m unittest discover -s tests -v
 ```
 
-`analyze.py` uses fixed seed `20261119` and overwrites derived baseline outputs when rerun. Preserve a copy if you need the delivered result files unchanged.
+`analyze.py` uses fixed seed `20261119` and overwrites derived baseline outputs when rerun. The upgrade writes only to `results/semester2_upgrade/` and checks reproduction of the frozen Combined Logit test predictions before accepting new results. Large upgrade prediction vectors are generated locally and are not committed.
 
 ### Build the public report
 
@@ -102,4 +114,4 @@ python3 hkjc_money_flow.py demo --output-dir my_demo
 python3 02_Analysis_Project/scripts/privacy_audit.py
 ```
 
-The audit checks filenames, text sources, Office XML, and raw PDF metadata for personal identifiers, academic administration details, and stale handover instructions. It does not change repository visibility. This project is for research use, not financial or betting advice.
+The audit checks filenames, text sources, and Office XML for personal identifiers, academic administration details, and stale handover instructions. It does not change repository visibility. This project is for research use, not financial or betting advice.

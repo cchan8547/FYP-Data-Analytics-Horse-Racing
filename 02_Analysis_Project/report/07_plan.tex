@@ -1,26 +1,43 @@
-\section{Research Priorities and Public Reproducibility}\label{sec:plan}
+\section{Model Upgrade Outcomes and Research Priorities}\label{sec:plan}
 
-\subsection{Preserve the baseline and test temporal robustness}
-The official-data panel, leakage-safe feature pipeline, baseline probability models, calibration procedure, chronological evaluation, and initial WIN-betting analysis form a frozen empirical reference. Further work should determine whether a small, interpretable upgrade produces stable improvement across successive time periods rather than maximize the number of algorithms or tune toward one favorable test result.
+\subsection{Upgrade design and preserved baseline}\label{sec:plan-priorities}
+The frozen interim analysis remains the reference point for the public upgrade. Combined Logit, LightGBM, market, and uniform outputs are not overwritten. The upgrade isolates two questions identified by the interim evidence: whether model performance is stable across successive time periods, and whether the trained model contributes incremental information after the market benchmark is calibrated. This design keeps the evaluation focused on predictive evidence rather than selecting a favourable betting-threshold cell.
 
-Rolling-origin evaluation will train on expanding earlier windows and validate on successive later periods. The resulting fold-level scores can assess temporal instability in the market temperature, conditional-logit penalty, and combined-model advantage. Any revised specification that fails to improve chronological validation should be reported as a negative result rather than promoted through test-set searching.
-
-\subsection{Market-anchored shrinkage and targeted extensions}
-For combined-model probabilities $\widehat p_{ri}$ and normalized market probabilities $q_{ri}$, a one-parameter candidate is
+Three expanding-window outer folds validate on 2022/23, 2023/24, and 2024/25. Within each development window, chronological inner validation selects the conditional-logit ridge penalty and fits market and model temperatures. The model is then refit on the full development window before predicting the later outer fold. For calibrated combined-model probabilities $\widehat p_{ri}$ and calibrated market probabilities $q_{ri}$, the candidate is
 \begin{equation}
 p_{ri}^{(\gamma)}
 =\operatorname{softmax}_{i}\!\left\{\log q_{ri}
 +\gamma\bigl(\log\widehat p_{ri}-\log q_{ri}\bigr)\right\},
 \label{eq:shrinkage-plan}
 \end{equation}
-where the softmax is taken within each race. Here $\gamma=0$ reproduces the market and $\gamma=1$ reproduces the combined model. The weight should be fitted using training and rolling validation periods only. A related fundamental/market combination motivated by Benter remains a small prespecified alternative rather than an unrestricted search\cite{benter1994}.
+where $\gamma\in[0,1]$. The endpoints reproduce the calibrated market and calibrated combined model, respectively. Each fold estimates its own weight using inner validation only. A separate pooled weight is fitted on the three rolling out-of-sample prediction sets through 2024/25 and is then held fixed for the untouched 2025/26 evaluation. No 2025/26 outcomes enter that fitting step.
 
-Other targeted extensions include a longer historical lookback, warm-up exclusions, explicit non-finish mechanisms, field-size-aware historical-rate centring, and a compact feature ablation. Conditional-logit ridge and LightGBM comparisons should use documented validation budgets and matched information sets. The primary acceptance criterion is chronological race log loss with a paired uncertainty interval and a substantively meaningful effect size; Brier loss, top-one strike rate, and calibration remain secondary diagnostics.
+\subsection{Rolling-origin and shrinkage findings}\label{sec:plan-analysis}
+Table~\ref{tab:rolling-upgrade} reports race log loss; lower values are better. Combined Logit is weaker than the calibrated market in every outer fold. Shrinkage reduces the gap but does not produce a consistent improvement over the market. Fold-level weights also vary materially, indicating unstable incremental information rather than a durable modelling advantage.
 
-\subsection{Calibration and execution realism}
-Calibration plots should gain chronologically appropriate uncertainty bands, and expected calibration error should be interpreted alongside sampling noise rather than used to rank tiny differences. Margin-removal methods may be compared as sensitivity analyses, not as automatic replacements for the current market adjustment.
+\begin{table}[htbp]
+\centering
+\caption{Rolling-origin race log loss and fold-specific shrinkage weights}\label{tab:rolling-upgrade}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Validation} & \textbf{Market} & \textbf{Combined Logit} & \textbf{Shrinkage} & \textbf{$\gamma$} \\
+\midrule
+2022/23 & 1.987697 & 2.024963 & 1.993745 & 0.259454 \\
+2023/24 & 2.020817 & 2.027578 & 2.020477 & 0.067586 \\
+2024/25 & 1.988741 & 2.002172 & 1.990301 & 0.238490 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-For betting evaluation, zero ROI remains the absolute-profit reference and $1/O_r-1$ remains the normalized-market reference. Any revised value threshold must be frozen on training and validation evidence only. Timestamped odds, explicit information cutoffs, slippage, and qualifying-signal disappearance are necessary to assess execution realism. Approximate money-flow estimates should enter the model only after broader active-market and synchronization validation; they are not ticket-level observations or evidence of ``smart money''.
+The pooled rolling fit selects $\gamma=0$. Consequently, the 2025/26 shrinkage candidate falls back exactly to the calibrated market, with race log loss 2.032094. This is a substantive negative result: the present features do not demonstrate stable incremental information over the market across the rolling periods. It does not prove that richer information can never help, and it does not convert the small interim test difference for unshrunk Combined Logit into evidence of market superiority.
 
-\subsection{Public reproducibility and responsible interpretation}
-The public package retains source-data provenance, analysis scripts, metrics, and editable documents while omitting personal identity and administrative material. A public-content privacy audit checks filenames, text sources, Office XML, and raw PDF metadata for sensitive markers and stale handover instructions. Research documentation distinguishes raw observations, derived estimates, synthetic examples, and interim hold-out evidence. These controls make the analysis easier to inspect without changing the conservative interpretation of the empirical findings.
+The upgrade writes separate metrics, penalty trials, paired meeting-cluster intervals, runner-level predictions, and a machine-readable summary under \path{results/semester2_upgrade/}. A reproduction guard requires the new pipeline to match the frozen Combined Logit test predictions before accepting the shrinkage results. All rolling probability vectors and the test candidate are checked for finite values and unit sums within each race.
+
+\subsection{Remaining analytical priorities}\label{sec:plan-evaluation}
+The next priorities are deliberately narrower than an unrestricted search for more algorithms. Longer historical lookback and warm-up exclusion analyses should address left-censored early histories. Separate pulled-up, unseated, and disqualified indicators can replace the single worst-percentile treatment where source fields support them. A small prespecified feature ablation should examine course/distance form, draw interactions, and connection histories, while matched feature sets and a documented validation budget are required for a fair learner comparison.
+
+Execution realism remains a separate research question. Timestamped odds and pool observations should support fixed pre-race cutoffs, explicit slippage scenarios, and comparison with a market baseline evaluated at the same cutoff. Approximate implied stakes must not enter predictive features until their semantics and synchronization have been validated across more races. Any revised model or betting rule should be frozen chronologically and assessed on genuinely new data before a confirmatory claim is made. The present results do not justify claims of robust profitability or executable market advantage.
+
+\subsection{Public reproducibility and responsible interpretation}\label{sec:plan-reproducibility}
+The public package retains source data provenance, analysis scripts, metrics, and editable documents while omitting personal identity and administrative material. A public-content privacy audit checks filenames and text sources for sensitive markers and stale handover instructions. Research documentation distinguishes raw observations, derived estimates, synthetic examples, and interim hold-out evidence. These controls make the analysis easier to inspect without changing the conservative interpretation of the empirical findings.

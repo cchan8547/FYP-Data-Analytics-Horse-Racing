@@ -1,39 +1,43 @@
 # Data Analytics for Horse Racing
 
-Public, anonymized research on Hong Kong horse-racing prediction, WIN-betting evaluation, and timestamped money-flow reconstruction.
+Public, anonymized research on Hong Kong horse-racing prediction, WIN-betting evaluation, rolling-origin model assessment, and timestamped money-flow reconstruction.
 
 ## Start here
 
 Read **[START_HERE.md](START_HERE.md)** for the data design, findings, repository map, and reproduction commands.
 
-This branch contains the frozen research baseline:
+The repository contains:
 
 - An official-data panel covering five completed Hong Kong racing seasons.
 - Fundamental and market-informed Conditional Logit and LightGBM models.
 - Leakage-safe chronological feature engineering, calibration, and paired uncertainty intervals.
-- An editable anonymized LaTeX report and 14-slide `.pptd` research presentation.
+- A separate rolling-origin and market-anchored shrinkage upgrade.
+- An editable anonymized LaTeX report and `.pptd` research presentation.
 - A read-only public odds/pool prototype with synthetic examples and validation tests.
 
 ## Main research finding
 
-The Combined Logit test result is approximately market-comparable, with paired intervals that do not establish superiority over the market. The small positive value-betting ROI has a wide meeting-cluster interval and does not establish robust profitability. Final archived odds also do not establish that the simulated prices were executable.
+The frozen Combined Logit test result is approximately market-comparable, with paired intervals that do not establish superiority over the market. The later rolling-origin upgrade evaluates three expanding-window folds:
+
+| Outer validation | Market log loss | Combined Logit | Shrinkage | Fold gamma |
+|---|---:|---:|---:|---:|
+| 2022/23 | 1.987697 | 2.024963 | 1.993745 | 0.259454 |
+| 2023/24 | 2.020817 | 2.027578 | 2.020477 | 0.067586 |
+| 2024/25 | 1.988741 | 2.002172 | 1.990301 | 0.238490 |
+
+The rolling predictions jointly select **pooled gamma = 0**, so the 2025/26 shrinkage candidate falls back exactly to the calibrated market (log loss **2.032094**). Stable incremental information has not been established. The interim results require confirmation on genuinely new data, and final archived odds do not establish betting executability.
 
 ## Quickstart
 
 ```bash
 cd 02_Analysis_Project
 python3 -m pip install -r requirements.txt
-python3 scripts/analyze.py
-python3 scripts/make_figures.py
+python3 scripts/semester2_upgrade.py --bootstrap 5000
 python3 -m unittest discover -s tests -v
 python3 scripts/privacy_audit.py
 ```
 
-`analyze.py` uses a fixed seed and overwrites derived baseline outputs when rerun. Preserve a copy if you need the delivered result files unchanged.
-
-## Research upgrade in review
-
-Rolling-origin evaluation and market-anchored shrinkage are developed separately in [pull request #1](https://github.com/cchan8547/FYP-Data-Analytics-Horse-Racing/pull/1). They are not represented as merged baseline results on this branch.
+New upgrade outputs are written only to `results/semester2_upgrade/`. The original analysis, result tables, and model predictions remain the frozen baseline. Large upgrade prediction vectors are reproducible outputs and are not committed.
 
 ## Public-content privacy
 

@@ -75,7 +75,10 @@ python3 scripts/analyze.py
 # Render static ECharts figures
 python3 scripts/make_figures.py
 
-# Run privacy tests and the public-content audit
+# Run the rolling-origin and market-anchored shrinkage upgrade
+python3 scripts/semester2_upgrade.py --bootstrap 5000
+
+# Run analysis and privacy tests
 python3 -m unittest discover -s tests -v
 python3 scripts/privacy_audit.py
 
@@ -103,6 +106,8 @@ tectonic -X compile main.tex
 \path{results/bets_*.csv} & Auditable selection-level betting ledgers. \\
 \path{results/betting_sensitivity.csv} & Complete edge/odds-cap grid with sample sizes. \\
 \path{results/feature_importance.json} & LightGBM gain values and conditional-logit coefficients. \\
+\path{results/semester2_upgrade/rolling_origin_metrics.csv} & Expanding-window market, Combined Logit, and shrinkage results. \\
+\path{results/semester2_upgrade/semester2_upgrade_summary.json} & Chronology, fitted parameters, baseline-reproduction check, and interpretation limits. \\
 \bottomrule
 \end{tabularx}
 \end{table}
