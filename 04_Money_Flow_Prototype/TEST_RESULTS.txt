@@ -1,27 +1,38 @@
 HKJC money-flow prototype validation
-Python: Python 3.12.12
-UTC test time: 2026-11-29T07:27:10Z
+Python: Python 3.9.6 (standard-library offline suite)
+UTC test time: 2026-12-30T16:00:52Z
 
-test_empty_presale_market_is_not_fabricated (test_money_flow.MoneyFlowTests.test_empty_presale_market_is_not_fabricated) ... ok
-test_included_fixture_is_explicitly_synthetic (test_money_flow.MoneyFlowTests.test_included_fixture_is_explicitly_synthetic) ... ok
-test_interval_flow_example (test_money_flow.MoneyFlowTests.test_interval_flow_example) ... ok
-test_invalid_odds_are_preserved_but_not_calculated (test_money_flow.MoneyFlowTests.test_invalid_odds_are_preserved_but_not_calculated) ... ok
-test_missing_investment_suppresses_stake_calculation (test_money_flow.MoneyFlowTests.test_missing_investment_suppresses_stake_calculation) ... ok
-test_naive_source_timestamp_is_hong_kong_time (test_money_flow.MoneyFlowTests.test_naive_source_timestamp_is_hong_kong_time) ... ok
-test_negative_implied_flow_is_retained_and_flagged (test_money_flow.MoneyFlowTests.test_negative_implied_flow_is_retained_and_flagged) ... ok
-test_pool_closure_for_coherent_market (test_money_flow.MoneyFlowTests.test_pool_closure_for_coherent_market) ... ok
-test_pool_growth_with_unchanged_odds_has_zero_share_change (test_money_flow.MoneyFlowTests.test_pool_growth_with_unchanged_odds_has_zero_share_change) ... ok
-test_raw_graphql_structure_and_meeting_id (test_money_flow.MoneyFlowTests.test_raw_graphql_structure_and_meeting_id) ... ok
-test_restart_loads_previous_valid_state (test_money_flow.MoneyFlowTests.test_restart_loads_previous_valid_state) ... ok
-test_source_timestamp_mismatch (test_money_flow.MoneyFlowTests.test_source_timestamp_mismatch) ... ok
-test_stale_source_timestamp (test_money_flow.MoneyFlowTests.test_stale_source_timestamp) ... ok
-test_ten_million_example (test_money_flow.MoneyFlowTests.test_ten_million_example) ... ok
-test_unchanged_derived_state_is_deduplicated (test_money_flow.MoneyFlowTests.test_unchanged_derived_state_is_deduplicated) ... ok
-test_analysis_preserves_negative_implied_flow (test_money_flow_analysis.FixedCutoffAnalysisTests.test_analysis_preserves_negative_implied_flow) ... ok
-test_cutoff_selection_never_uses_future_observation (test_money_flow_analysis.FixedCutoffAnalysisTests.test_cutoff_selection_never_uses_future_observation) ... ok
-test_cutoff_selection_rejects_excessively_old_observation (test_money_flow_analysis.FixedCutoffAnalysisTests.test_cutoff_selection_rejects_excessively_old_observation) ... ok
+test_empty_presale_market_is_not_fabricated (test_money_flow.MoneyFlowTests) ... ok
+test_included_fixture_is_explicitly_synthetic (test_money_flow.MoneyFlowTests) ... ok
+test_interval_flow_example (test_money_flow.MoneyFlowTests) ... ok
+test_invalid_odds_are_preserved_but_not_calculated (test_money_flow.MoneyFlowTests) ... ok
+test_missing_investment_suppresses_stake_calculation (test_money_flow.MoneyFlowTests) ... ok
+test_naive_source_timestamp_is_hong_kong_time (test_money_flow.MoneyFlowTests) ... ok
+test_negative_implied_flow_is_retained_and_flagged (test_money_flow.MoneyFlowTests) ... ok
+test_pool_closure_for_coherent_market (test_money_flow.MoneyFlowTests) ... ok
+test_pool_growth_with_unchanged_odds_has_zero_share_change (test_money_flow.MoneyFlowTests) ... ok
+test_raw_graphql_structure_and_meeting_id (test_money_flow.MoneyFlowTests) ... ok
+test_restart_loads_previous_valid_state (test_money_flow.MoneyFlowTests) ... ok
+test_source_timestamp_mismatch (test_money_flow.MoneyFlowTests) ... ok
+test_stale_source_timestamp (test_money_flow.MoneyFlowTests) ... ok
+test_ten_million_example (test_money_flow.MoneyFlowTests) ... ok
+test_unchanged_derived_state_is_deduplicated (test_money_flow.MoneyFlowTests) ... ok
+test_analysis_preserves_negative_implied_flow (test_money_flow_analysis.FixedCutoffAnalysisTests) ... ok
+test_cutoff_selection_never_uses_future_observation (test_money_flow_analysis.FixedCutoffAnalysisTests) ... ok
+test_cutoff_selection_rejects_excessively_old_observation (test_money_flow_analysis.FixedCutoffAnalysisTests) ... ok
+test_euclidean_and_kl_projections_close_budget (test_polytope_bounds.PolytopeTests) ... ok
+test_monotone_projection_path (test_polytope_bounds.PolytopeTests) ... ok
+test_odds_tick_and_upper_bound (test_polytope_bounds.PolytopeTests) ... ok
+test_projection_rejects_empty_polytope (test_polytope_bounds.PolytopeTests) ... ok
+test_simplex_intersection_is_nonempty (test_polytope_bounds.PolytopeTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.014s
+Ran 23 tests in 0.022s
 
 OK
+
+Additional verification:
+- All 16 Race 5 snapshots have feasible simplex-box polytopes.
+- Euclidean and KL projections close every observed pool budget.
+- A non-decreasing cumulative-stake reconstruction exists across all snapshots.
+- The original collector/analyzer CLI arguments and CSV schemas are unchanged.

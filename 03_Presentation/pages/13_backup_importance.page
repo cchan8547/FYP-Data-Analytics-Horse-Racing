@@ -27,4 +27,4 @@ elements:
   - elementId: page-no
     elementType: text
     bounds: [874, 506, 38, 18]
-    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "13 / 15"}
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "15 / 17"}

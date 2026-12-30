@@ -6,7 +6,6 @@ import json
 import warnings
 from pathlib import Path
 
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize, minimize_scalar
@@ -238,6 +237,13 @@ class ConditionalLogit:
         y = frame["won"].to_numpy(dtype=np.float64)
         sizes, starts, winners = race_layout(frame)
         n_races = len(sizes)
+        target_mass = np.add.reduceat(y, starts)
+        if (target_mass <= 0).any():
+            raise ValueError("Every modeling race needs positive winner target mass.")
+        point_winner_likelihood = (len(winners) == n_races and np.all(target_mass == 1) and
+                                   np.all(y[winners] == 1))
+        if not point_winner_likelihood:
+            y = y / np.repeat(target_mass, sizes)
 
         def objective(w):
             score = X @ w
@@ -245,7 +251,11 @@ class ConditionalLogit:
             expv = np.exp(np.clip(score - np.repeat(maxima, sizes), -700, 700))
             denom = np.add.reduceat(expv, starts)
             probs = expv / np.repeat(denom, sizes)
-            loss = -np.log(np.clip(probs[winners], 1e-15, 1)).sum() / n_races + 0.5 * self.penalty * np.dot(w, w)
+            if point_winner_likelihood:
+                data_loss = -np.log(np.clip(probs[winners], 1e-15, 1)).sum() / n_races
+            else:
+                data_loss = -np.sum(y * np.log(np.clip(probs, 1e-15, 1))) / n_races
+            loss = data_loss + 0.5 * self.penalty * np.dot(w, w)
             grad = X.T @ (probs - y) / n_races + self.penalty * w
             return loss, grad
 
@@ -280,6 +290,8 @@ def make_preprocessors(train, logit_features, lgbm_numeric):
 
 
 def train_models(train, validation):
+    import lightgbm as lgb
+
     frames = {"train": train, "validation": validation}
     predictions = {split: {} for split in frames}
     artifacts = {"penalties": {}, "models": {}}

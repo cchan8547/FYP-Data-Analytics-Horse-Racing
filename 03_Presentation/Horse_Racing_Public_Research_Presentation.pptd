@@ -69,7 +69,9 @@ pages:
   - pages/07_betting_design.page
   - pages/08_betting_results.page
   - pages/09_sensitivity_limits.page
-  - pages/10_conclusion.page
+  - pages/10_market_offset.page
+  - pages/11_microstructure_uncertainty.page
+  - pages/12_conclusion.page
   - pages/11_backup_metrics.page
   - pages/12_backup_intervals.page
   - pages/13_backup_importance.page

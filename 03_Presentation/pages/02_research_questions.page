@@ -17,7 +17,7 @@ elements:
   - elementId: finding-label
     elementType: text
     bounds: [48, 124, 330, 20]
-    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1.1, wrap: false, text: "INTERIM FINDING"}
+    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1.1, wrap: false, text: "EMPIRICAL FINDING"}
   - elementId: finding
     elementType: text
     bounds: [48, 157, 352, 190]
@@ -102,4 +102,4 @@ elements:
   - elementId: page-no
     elementType: text
     bounds: [874, 506, 38, 18]
-    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "02 / 15"}
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "02 / 17"}

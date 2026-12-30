@@ -11,7 +11,7 @@ The repository contains:
 - An official-data panel covering five completed Hong Kong racing seasons.
 - Fundamental and market-informed Conditional Logit and LightGBM models.
 - Leakage-safe chronological feature engineering, calibration, and paired uncertainty intervals.
-- A separate rolling-origin and market-anchored shrinkage upgrade.
+- Market-offset ridge, Benter pooling and formal tests, causal continuous/pace features, grouped-softmax LightGBM, delta-method wagering controls, and simplex-box microstructure identification.
 - An editable anonymized LaTeX report and `.pptd` research presentation.
 - A read-only public odds/pool prototype with synthetic examples and validation tests.
 
@@ -25,7 +25,7 @@ The frozen Combined Logit test result is approximately market-comparable, with p
 | 2023/24 | 2.020817 | 2.027578 | 2.020477 | 0.067586 |
 | 2024/25 | 1.988741 | 2.002172 | 1.990301 | 0.238490 |
 
-The rolling predictions jointly select **pooled gamma = 0**, so the 2025/26 shrinkage candidate falls back exactly to the calibrated market (log loss **2.032094**). Stable incremental information has not been established. The interim results require confirmation on genuinely new data, and final archived odds do not establish betting executability.
+The rolling predictions jointly select **pooled gamma = 0**, so the 2025/26 shrinkage candidate falls back exactly to the calibrated market (log loss **2.032094**). Stable incremental information has not been established. These historical results do not establish future performance or betting executability. The advanced pooled unconstrained Benter fit has alpha = −0.0607 (LRT p = 0.0197), while the nonnegative estimate is zero and the paired DM p-value is 0.1520. Custom grouped-softmax LightGBM attains test log loss **2.031498**, and all 16 Race 5 simplex-box snapshots admit budget-closing projections and a monotone stake reconstruction.
 
 ## Quickstart
 
@@ -37,7 +37,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/privacy_audit.py
 ```
 
-New upgrade outputs are written only to `results/semester2_upgrade/`. The original analysis, result tables, and model predictions remain the frozen baseline. Large upgrade prediction vectors are reproducible outputs and are not committed.
+New upgrade outputs are written only to `results/semester2_upgrade/`. The original analysis, result tables, and model predictions remain the frozen baseline. Only compact derived upgrade tables are committed; large runner-level prediction vectors are not produced by the upgrade driver.
 
 ## Public-content privacy
 

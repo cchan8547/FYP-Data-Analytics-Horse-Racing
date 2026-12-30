@@ -18,6 +18,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from advanced_upgrade import run_advanced_upgrade
 from analyze import (
     DATA,
     RESULTS,
@@ -462,13 +463,12 @@ def main() -> None:
     )
 
     rolling["metrics"].to_csv(args.output_dir / "rolling_origin_metrics.csv", index=False)
-    rolling["predictions"].to_csv(args.output_dir / "rolling_origin_predictions.csv", index=False)
     rolling["intervals"].to_csv(args.output_dir / "rolling_origin_paired_intervals.csv", index=False)
     rolling["penalty_trials"].to_csv(args.output_dir / "rolling_origin_penalty_trials.csv", index=False)
     interim_test["metrics"].to_csv(args.output_dir / "shrinkage_test_metrics.csv", index=False)
-    interim_test["predictions"].to_csv(args.output_dir / "shrinkage_test_predictions.csv", index=False)
     interim_test["intervals"].to_csv(args.output_dir / "shrinkage_test_paired_intervals.csv", index=False)
 
+    advanced = run_advanced_upgrade(Path(__file__).resolve().parents[2], args.output_dir, args.bootstrap)
     summary = {
         "upgrade": "Rolling-origin evaluation and market-anchored shrinkage",
         "baseline_files_modified": False,
@@ -491,6 +491,8 @@ def main() -> None:
             "penalty_trials": interim_test["penalty_trials"],
         },
         "baseline_reproduction_check": interim_test["baseline_check"],
+        "compare_with_frozen_baseline": interim_test["baseline_check"]["reproduced"],
+        "advanced_mathematical_upgrade": advanced,
         "interpretation": (
             "The 2025/26 shrinkage evaluation is interim hold-out evidence, not a confirmed "
             "future result or proof of market superiority. A genuinely new period is required "

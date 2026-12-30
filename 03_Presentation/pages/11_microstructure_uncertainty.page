@@ -1,0 +1,84 @@
+pageType: content
+background: {type: solid, color: "$paper"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [48, 18, 560, 18]
+    content: {fontSize: 10, color: "$orange", bold: true, letterSpacing: 1.2, wrap: false, text: "08 / LIVE MICROSTRUCTURE + FISHER UNCERTAINTY"}
+  - elementId: timing
+    elementType: text
+    bounds: [850, 18, 62, 18]
+    content: {fontSize: 11, color: "$grey", bold: true, align: [right, middle], wrap: false, text: "1:10"}
+  - elementId: title
+    elementType: text
+    bounds: [48, 43, 850, 43]
+    content: {style: "$title", fontSize: 31, wrap: false, text: "Odds identify stake intervals; uncertainty can veto a wager"}
+  - {elementId: header-rule, elementType: shape, bounds: [48, 96, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: polytope-label
+    elementType: text
+    bounds: [48, 119, 398, 20]
+    content: {fontSize: 11, color: "$orange", bold: true, letterSpacing: 1, wrap: false, text: "SHA TIN RACE 5 · SIMPLEX–BOX POLYTOPE"}
+  - {elementId: polytope-box, elementType: shape, bounds: [48, 151, 398, 104], shapeName: roundRect, adjustments: [9000], fill: {type: solid, color: "#F5E8DF"}, border: {style: solid, width: 1, color: "$orange"}}
+  - elementId: polytope-formula
+    elementType: text
+    bounds: [68, 163, 358, 80]
+    content:
+      fontSize: 20
+      color: "$navy"
+      align: [center, middle]
+      text: |
+        <p>\(\frac{rT_t}{\tilde d_{i,t}+\Delta_{i,t}}&lt;B_{i,t}\leq\frac{rT_t}{\tilde d_{i,t}}\)</p>
+        <p>\(\sum_i B_{i,t}=T_t\)</p>
+  - elementId: polytope-results
+    elementType: text
+    bounds: [48, 278, 398, 164]
+    content:
+      fontSize: 15
+      color: "$ink"
+      lineHeight: 1.32
+      text: |
+        <p><strong>16 snapshots × 10 runners</strong> · every polytope feasible</p>
+        <p style="margin-top:8px">Naive closure residuals <strong>+0.9821% to +2.1179%</strong> arise from floor truncation.</p>
+        <p style="margin-top:8px">Euclidean + KL projections close every pool; a non-decreasing cumulative-stake path exists.</p>
+  - {elementId: divider, elementType: shape, bounds: [480, 120, 1, 325], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: fisher-label
+    elementType: text
+    bounds: [516, 119, 396, 20]
+    content: {fontSize: 11, color: "$orange", bold: true, letterSpacing: 1, wrap: false, text: "INVERSE-HESSIAN DELTA METHOD"}
+  - elementId: fisher-formula
+    elementType: text
+    bounds: [516, 151, 396, 56]
+    content:
+      fontSize: 20
+      color: "$navy"
+      align: [center, middle]
+      text: |
+        <p>\(SE(p_{ri})=\sqrt{g_{ri}^{T}H^{-1}g_{ri}}\)</p>
+        <p style="font-size:14px">\((p_{ri}-\kappa SE(p_{ri}))d_{ri}-1&gt;e\)</p>
+  - elementId: fisher-results
+    elementType: text
+    bounds: [516, 224, 396, 175]
+    content:
+      fontSize: 15
+      color: "$ink"
+      lineHeight: 1.3
+      text: |
+        <p><strong>Market-offset model:</strong> zero bets at both edge thresholds—even with κ = 0.</p>
+        <p style="margin-top:9px"><strong>Fundamental stress test, edge 5%:</strong></p>
+        <p>κ = 0 · 832 bets · ROI <strong>−39.38%</strong></p>
+        <p>κ = 1.645 · 730 bets · ROI <strong>−42.96%</strong></p>
+        <p style="margin-top:9px">BCa intervals remain below zero; removing the largest winning return worsens every variant.</p>
+  - {elementId: bootstrap-box, elementType: shape, bounds: [48, 456, 864, 30], shapeName: roundRect, adjustments: [8000], fill: {type: solid, color: "#DCEEE8"}}
+  - elementId: bootstrap
+    elementType: text
+    bounds: [66, 461, 828, 20]
+    content: {fontSize: 13, color: "$ink", align: [center, middle], wrap: false, text: "5,000 meeting-cluster bootstrap draws · all 88 meetings included · zero-bet meetings retained · percentile + BCa intervals"}
+  - {elementId: footer-rule, elementType: shape, bounds: [48, 499, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: source
+    elementType: text
+    bounds: [48, 509, 790, 14]
+    content: {style: "$source", wrap: false, text: "Source: race5_polytope_microstructure.csv and uncertainty_aware_betting.csv. Set-valued stakes are not ticket-level flows."}
+  - elementId: page-no
+    elementType: text
+    bounds: [874, 506, 38, 18]
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "11 / 17"}

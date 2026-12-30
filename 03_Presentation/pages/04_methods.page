@@ -106,4 +106,4 @@ elements:
   - elementId: page-no
     elementType: text
     bounds: [874, 506, 38, 18]
-    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "04 / 15"}
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "04 / 17"}

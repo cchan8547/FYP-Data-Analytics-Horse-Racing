@@ -5,7 +5,7 @@ elements:
   - elementId: section
     elementType: text
     bounds: [56, 28, 480, 18]
-    content: {fontSize: 10, color: "$gold", bold: true, letterSpacing: 1.2, wrap: false, text: "07 / CONCLUSION + NEXT STEPS"}
+    content: {fontSize: 10, color: "$gold", bold: true, letterSpacing: 1.2, wrap: false, text: "09 / CONCLUSION"}
   - elementId: timing
     elementType: text
     bounds: [850, 28, 62, 18]
@@ -35,13 +35,13 @@ elements:
       text: |
         <p><span style="color:$gold"><strong>RQ1</strong></span> · Fundamental features are informative, but materially weaker than final prices.</p>
         <p style="margin-top:10px"><span style="color:$gold"><strong>RQ2</strong></span> · Probabilities are approximately calibrated; local deviations remain.</p>
-        <p style="margin-top:10px"><span style="color:$gold"><strong>RQ3</strong></span> · Combined Logit is market-comparable; incremental forecasting advantage is inconclusive.</p>
+        <p style="margin-top:10px"><span style="color:$gold"><strong>RQ3</strong></span> · Market-close models dominate fundamentals; positive incremental information is unconfirmed.</p>
         <p style="margin-top:10px"><span style="color:$gold"><strong>RQ4</strong></span> · +7.17% ROI rests on 127 bets and a wide interval; robust profitability is unsupported.</p>
   - {elementId: next-divider, elementType: shape, bounds: [628, 184, 1, 249], shapeName: rect, fill: {type: solid, color: "#557488"}}
   - elementId: next-label
     elementType: text
     bounds: [665, 184, 247, 20]
-    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1, wrap: false, text: "RESEARCH PRIORITIES"}
+    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1, wrap: false, text: "COMPLETED MATHEMATICAL UPGRADES"}
   - elementId: next
     elementType: text
     bounds: [665, 218, 247, 199]
@@ -50,10 +50,10 @@ elements:
       color: "#E7EEF1"
       lineHeight: 1.35
       text: |
-        <p><strong>Completed:</strong> rolling origins and market shrinkage; pooled gamma = 0</p>
-        <p style="margin-top:10px">Longer histories and explicit non-finish indicators</p>
-        <p style="margin-top:10px">Timestamped prices, fixed cutoffs, and slippage scenarios</p>
-        <p style="margin-top:10px">A small prespecified learner and feature-ablation study</p>
+        <p><strong>Market-offset ridge:</strong> verified calibrated-market limit</p>
+        <p style="margin-top:10px"><strong>Benter tests:</strong> pooled free α &lt; 0; nonnegative boundary</p>
+        <p style="margin-top:10px"><strong>Race-softmax boosting:</strong> test LL 2.031498</p>
+        <p style="margin-top:10px"><strong>Live polytope:</strong> 16 feasible snapshots; monotone reconstruction</p>
   - {elementId: closing-rule, elementType: shape, bounds: [56, 459, 856, 1], shapeName: rect, fill: {type: solid, color: "#557488"}}
   - elementId: questions
     elementType: text
@@ -62,4 +62,4 @@ elements:
   - elementId: backup-note
     elementType: text
     bounds: [660, 484, 252, 18]
-    content: {fontSize: 11, color: "#B8C8CF", align: [right, middle], wrap: false, text: "Five evidence slides follow for Q&A  ·  10 / 15"}
+    content: {fontSize: 11, color: "#B8C8CF", align: [right, middle], wrap: false, text: "Five evidence slides follow for Q&A  ·  12 / 17"}
