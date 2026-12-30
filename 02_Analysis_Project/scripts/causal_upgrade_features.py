@@ -14,15 +14,16 @@ CAUSAL_FEATURES = [
     "horse_starts_log", "horse_win_rate_causal", "horse_place_rate", "horse_mean_finish",
     "horse_last_finish", "horse_last3_finish", "horse_last3_win_causal", "horse_days_log",
     "horse_first_start", "horse_dist_starts_log", "horse_dist_specialist_delta",
-    "horse_dist_place_rate", "horse_dist_mean_finish", "horse_course_starts_log",
-    "horse_course_specialist_delta", "horse_course_place_rate", "horse_course_mean_finish",
-    "jockey_starts_log", "jockey_win_rate_causal", "jockey_place_rate", "jockey_mean_finish",
-    "trainer_starts_log", "trainer_win_rate_causal", "trainer_place_rate", "trainer_mean_finish",
+    "horse_dist_place_excess", "horse_dist_finish_excess", "horse_course_starts_log",
+    "horse_course_specialist_delta", "horse_course_place_excess", "horse_course_finish_excess",
+    "jockey_starts_log", "jockey_win_rate_causal", "jockey_place_excess",
+    "trainer_starts_log", "trainer_win_rate_causal", "trainer_place_excess",
     "actual_weight_change", "horse_weight_change", "distance_change_km", "class_change",
     "draw_p1_x_sprint", "draw_p1_x_hv", "draw_p1_x_awt",
-    "time_residual_ewma90", "time_residual_ewma270",
-    "lbw_residual_ewma90", "lbw_residual_ewma270",
-    "early_pace_ewma90", "early_pace_propensity", "late_kick_ewma90", "late_kick_gain",
+    "time_residual_trend_90_minus_270", "time_residual_ewma270",
+    "lbw_residual_trend_90_minus_270", "lbw_residual_ewma270",
+    "early_pace_trend_90_minus_270", "early_pace_propensity",
+    "late_kick_trend_90_minus_270", "late_kick_gain",
     "prior_pu_ewma270", "prior_ur_ewma270", "prior_fe_ewma270",
     "prior_dnf_ewma270", "prior_disq_ewma270", "early_pace_x_rival_congestion",
     "draw_p1_x_narrow_rail", "actual_weight_rel_x_distance_km", "wet_going_history_interaction",
@@ -184,6 +185,7 @@ def build_causal_upgrade_panel(races_path, runners_path):
                          (["horse_id", "course"], "course_rate"), (["jockey"], "jockey_rate"),
                          (["trainer"], "trainer_rate")]:
         df = _history_stats(df, keys, prefix)
+    df = df.copy()
     prior_expectation = df["causal_expected_win_rate"]
     df["horse_win_rate_causal"] = (
         df["career_prior_wins"] + 24 * prior_expectation
@@ -199,6 +201,10 @@ def build_causal_upgrade_panel(races_path, runners_path):
             df[source + "_prior_mounts"] + 12
         )
         df[prefix + "_specialist_delta"] = contextual - df["horse_win_rate_causal"]
+    for prefix in ["horse_dist", "horse_course", "jockey", "trainer"]:
+        df[prefix + "_place_excess"] = df[prefix + "_place_rate"] - df["horse_place_rate"]
+    for prefix in ["horse_dist", "horse_course"]:
+        df[prefix + "_finish_excess"] = df[prefix + "_mean_finish"] - df["horse_mean_finish"]
 
     horse = df.groupby("horse_id", sort=False)
     df["horse_previous_date"] = horse["date"].shift()
@@ -234,6 +240,7 @@ def build_causal_upgrade_panel(races_path, runners_path):
     df["draw_p1_x_sprint"] = df["draw_p1"] * (df["distance_m"] <= 1200).astype(int)
     df["draw_p1_x_hv"] = df["draw_p1"] * df["course_hv"]
     df["draw_p1_x_awt"] = df["draw_p1"] * df["surface_awt"]
+    df = df.copy()
     for column in ["horse_starts", "horse_dist_starts", "horse_course_starts", "jockey_starts", "trainer_starts"]:
         df[column + "_log"] = np.log1p(df[column].fillna(0))
     df["horse_first_start"] = (df["horse_starts"].fillna(0) == 0).astype(int)
@@ -259,6 +266,11 @@ def build_causal_upgrade_panel(races_path, runners_path):
             df[f"{output}_ewma{half_life}"] = rating
             if half_life == 270:
                 df[f"{output}_prior_starts"] = count
+    for output in ["time_residual", "lbw_residual", "early_pace", "late_kick"]:
+        df[f"{output}_trend_90_minus_270"] = (
+            df[f"{output}_ewma90"] - df[f"{output}_ewma270"]
+        )
+    df = df.copy()
     placing_upper = df["placing_raw"].astype(str).str.upper().str.strip()
     for code in NONFINISH_CODES:
         rating, _ = causal_ewma(df, (placing_upper == code).astype(float), 270)
@@ -273,7 +285,7 @@ def build_causal_upgrade_panel(races_path, runners_path):
     df["early_pace_x_rival_congestion"] = df["early_pace_propensity"] * df["rival_front_runner_congestion"]
     narrow = df["course_config"].fillna("").str.upper().str.contains(r"TURF\s*-\s*\"?C(?:\+3)?\"?\s*(?:COURSE)?$", regex=True)
     df["draw_p1_x_narrow_rail"] = df["draw_p1"] * narrow.astype(int)
-    df["actual_weight_rel_x_distance_km"] = df["actual_weight_rel"] * df["distance_km"]
+    df["actual_weight_rel_x_distance_km"] = df["actual_weight_rel"] * (df["distance_km"] - 1.4)
     wet = df["going"].str.upper().str.contains("WET|SOFT|YIELDING", regex=True).astype(int)
     wet_finish, wet_count = causal_ewma(df, df["finish_pct"], 270, condition=wet, neutral=0.5)
     df["prior_wet_starts"] = wet_count

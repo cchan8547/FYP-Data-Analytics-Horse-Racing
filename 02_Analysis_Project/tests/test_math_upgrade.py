@@ -15,7 +15,7 @@ from math_upgrade_lib import (  # noqa: E402
     MedianStandardizer, conditional_logit_objective, delta_method_standard_errors,
     fit_fundamental_oof, fit_market_tau, fit_race_logit, fractional_targets,
     grouped_softmax, incremental_information_tests,
-    race_layout, race_log_loss, race_softmax_gradient_hessian,
+    race_layout, race_log_loss, race_log_loss_vector, race_softmax_gradient_hessian,
 )
 
 
@@ -204,9 +204,19 @@ class InferenceTests(unittest.TestCase):
     def test_incremental_information_statistics_are_coherent(self):
         frame = synthetic_races(race_count=50)
         log_fundamental = np.log(np.clip(frame["market_prob"].to_numpy(), 1e-12, 1))
+        sizes, starts = race_layout(frame["race_id"])
+        candidate = np.full(len(frame), 0.2)
+        market = frame["market_prob"].to_numpy()
         result = incremental_information_tests(
             frame, frame["log_market_prob"].to_numpy(), log_fundamental, "synthetic",
+            oos_candidate_probabilities=candidate, oos_market_probabilities=market,
         )
+        expected_difference = np.mean(
+            race_log_loss_vector(candidate, fractional_targets(frame), sizes, starts) -
+            race_log_loss_vector(market, fractional_targets(frame), sizes, starts)
+        )
+        self.assertAlmostEqual(result["dm_log_loss_difference"], expected_difference, places=12)
+        self.assertEqual(result["dm_prediction_origin"], "development-fitted out-of-sample")
         self.assertGreaterEqual(result["wilks_lrt"], 0.0)
         self.assertGreaterEqual(result["meeting_cluster_rao_score"], 0.0)
         self.assertGreaterEqual(result["lrt_chi1_pvalue"], 0.0)

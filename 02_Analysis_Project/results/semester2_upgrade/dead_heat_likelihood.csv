@@ -1,2 +1,2 @@
 starter_races,dead_heat_races,matched_single_winner_races,runners,lbw_missing_rate,finish_seconds_missing_rate,running_position_missing_rate,fractional_target_max_sum_error,dead_heat_gradient_max_finite_difference_error,full_sample_includes_dead_heats,matched_benchmark_races_retained
-4214,7,4207,51149,3.910144870867466e-05,0.0018964202623707209,0.0009384347690081918,0.0,1.139991712140187e-10,True,4207
+4214,7,4207,51149,3.910144870867466e-05,0.0018964202623707209,0.0009384347690081918,0.0,3.0090743785571306e-10,True,4207

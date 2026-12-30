@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import sys
-import warnings
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +52,7 @@ def fit_market_offset_oof(frame, features, penalties=EXTENDED_RIDGE_GRID, blocks
     weights = {float(penalty): np.full(len(frame), np.nan) for penalty in penalties}
     trials = []
     for block, (train, validation) in enumerate(expanding_blocks(frame, blocks=blocks), start=1):
-        scaler = MedianStandardizer().fit(train, features, whiten=True)
+        scaler = MedianStandardizer().fit(train, features, whiten=False)
         Z_train, Z_validation = scaler.transform(train), scaler.transform(validation)
         X_train = np.column_stack([train["log_market_prob"], Z_train])
         X_validation = np.column_stack([validation["log_market_prob"], Z_validation])
@@ -89,7 +88,7 @@ def isotropic_diagnostic(frame, features, market_offset, blocks=3):
     predictions = {float(penalty): np.full(len(frame), np.nan) for penalty in penalties}
     weights = {float(penalty): np.full(len(frame), np.nan) for penalty in penalties}
     for train, validation in expanding_blocks(frame, blocks=blocks):
-        scaler = MedianStandardizer().fit(train, features, whiten=True)
+        scaler = MedianStandardizer().fit(train, features, whiten=False)
         Z_train, Z_validation = scaler.transform(train), scaler.transform(validation)
         market_mean = float(train["log_market_prob"].mean())
         market_scale = float(train["log_market_prob"].std())
@@ -132,7 +131,7 @@ def isotropic_diagnostic(frame, features, market_offset, blocks=3):
                 "fitted_market_weight": float(np.nanmean(market_offset["weights"][penalty][mask])),
                 "full_development_market_tau": market_tau,
             })
-    scaler = MedianStandardizer().fit(frame, features, whiten=True)
+    scaler = MedianStandardizer().fit(frame, features, whiten=False)
     X = np.column_stack([frame["log_market_prob"], scaler.transform(frame)])
     limit_model = fit_race_logit(
         X, frame["race_id"], fractional_targets(frame), penalty=1e6,
@@ -169,7 +168,7 @@ def fit_outer_model(development, outer, features=CAUSAL_FEATURES, diagnostic=Fal
     tau_market = fit_market_tau(
         development["race_id"], development["log_market_prob"], fractional_targets(development),
     )
-    scaler = MedianStandardizer().fit(development, features, whiten=True)
+    scaler = MedianStandardizer().fit(development, features, whiten=False)
     Z_development, Z_outer = scaler.transform(development), scaler.transform(outer)
     fundamental_model = fit_race_logit(
         Z_development, development["race_id"], fractional_targets(development),
@@ -238,6 +237,8 @@ def run_rolling_upgrade(panel):
         tests.append(incremental_information_tests(
             outer, outer["log_market_prob"].to_numpy(),
             fitted["predictions"]["log_fundamental"].to_numpy(), label,
+            oos_candidate_probabilities=fitted["predictions"]["Market-Offset Ridge"].to_numpy(),
+            oos_market_probabilities=fitted["predictions"]["Market"].to_numpy(),
         ))
         parameters.append({"fold": label, "validation_season": season, **fitted["parameters"]})
         diagnostics.extend(fitted["diagnostics"])
@@ -250,6 +251,8 @@ def run_rolling_upgrade(panel):
     tests.append(incremental_information_tests(
         pooled, pooled["log_market_prob"].to_numpy(), pooled["log_fundamental"].to_numpy(),
         "pooled_rolling",
+        oos_candidate_probabilities=pooled["Market-Offset Ridge"].to_numpy(),
+        oos_market_probabilities=pooled["Market"].to_numpy(),
     ))
     development = panel[panel["season"].isin(SEASONS[:4])]
     holdout = panel[panel["season"] == "2025/26"]
@@ -258,6 +261,8 @@ def run_rolling_upgrade(panel):
     tests.append(incremental_information_tests(
         holdout, holdout["log_market_prob"].to_numpy(), final["predictions"]["log_fundamental"].to_numpy(),
         "2025/26_holdout",
+        oos_candidate_probabilities=final["predictions"]["Market-Offset Ridge"].to_numpy(),
+        oos_market_probabilities=final["predictions"]["Market"].to_numpy(),
     ))
     parameters.append({"fold": "holdout", "validation_season": "2025/26", **final["parameters"]})
     return {
@@ -274,32 +279,37 @@ def collinearity_and_signs(panel):
 
     matched = panel[panel.groupby("race_id")["won"].transform("sum") == 1]
     development = prepare(matched[matched["season"].isin(SEASONS[:4])])
-    rows, models = [], {}
-    for design, features in [("Legacy", LOGIT_FEATURES), ("Orthogonalized causal", CAUSAL_FEATURES)]:
-        scaler = MedianStandardizer().fit(development, features, whiten=(design != "Legacy"))
-        X = scaler.transform(development)
-        rows.append({"design": design, **design_diagnostics(X)})
-        models[design] = fit_race_logit(
-            X, development["race_id"], fractional_targets(development), penalty=0.1,
-        )
-        models[design + "_features"] = features
-        models[design + "_scaler"] = scaler
-    upgraded_standardized = models["Orthogonalized causal_scaler"].standardized_coefficients(
-        models["Orthogonalized causal"].coefficients
+    rows = []
+    for design, features in [("Legacy", LOGIT_FEATURES), ("Domain-orthogonalized causal", CAUSAL_FEATURES)]:
+        scaler = MedianStandardizer().fit(development, features, whiten=False)
+        rows.append({"design": design, **design_diagnostics(scaler.transform(development))})
+
+    legacy_features = LOGIT_FEATURES + ["log_market_prob"]
+    legacy_scaler = MedianStandardizer().fit(development, legacy_features, whiten=False)
+    legacy_model = fit_race_logit(
+        legacy_scaler.transform(development), development["race_id"],
+        fractional_targets(development), penalty=0.01,
+    )
+    causal_scaler = MedianStandardizer().fit(development, CAUSAL_FEATURES, whiten=False)
+    upgraded_X = np.column_stack([
+        development["log_market_prob"].to_numpy(dtype=float), causal_scaler.transform(development),
+    ])
+    upgraded_model = fit_race_logit(
+        upgraded_X, development["race_id"], fractional_targets(development),
+        penalty=0.01, unpenalized=(0,), initial=np.r_[1.0, np.zeros(len(CAUSAL_FEATURES))],
     )
     sign_rows = []
     for feature, expected in [("jockey_win_rate", 1), ("horse_last3_finish", -1)]:
-        legacy_coef = models["Legacy"].coefficients[models["Legacy_features"].index(feature)]
+        legacy_coef = legacy_model.coefficients[legacy_features.index(feature)]
         causal_name = "jockey_win_rate_causal" if feature == "jockey_win_rate" else feature
-        upgraded_coef = upgraded_standardized[
-            models["Orthogonalized causal_features"].index(causal_name)
-        ]
+        upgraded_coef = upgraded_model.coefficients[1 + CAUSAL_FEATURES.index(causal_name)]
         legacy_reversal = legacy_coef * expected <= 0
         upgraded_reversal = upgraded_coef * expected <= 0
         sign_rows.append({
-            "feature": feature, "expected_sign": expected, "legacy_coefficient": legacy_coef,
-            "upgraded_coefficient": upgraded_coef, "legacy_sign_reversal": legacy_reversal,
-            "upgraded_sign_reversal": upgraded_reversal,
+            "feature": feature, "expected_sign": expected,
+            "legacy_model": "Combined Logit", "upgraded_model": "Market-Offset Ridge",
+            "legacy_coefficient": legacy_coef, "upgraded_coefficient": upgraded_coef,
+            "legacy_sign_reversal": legacy_reversal, "upgraded_sign_reversal": upgraded_reversal,
             "expected_sign_preserved": bool(not upgraded_reversal),
             "sign_reversal_eliminated": bool(legacy_reversal and not upgraded_reversal),
         })
@@ -309,7 +319,7 @@ def collinearity_and_signs(panel):
 def dead_heat_diagnostics(panel, summary):
     dead_heat_ids = panel.groupby("race_id")["won"].sum().loc[lambda values: values > 1].index
     sample = prepare(panel[panel["race_id"].isin(dead_heat_ids[:1])])
-    scaler = MedianStandardizer().fit(sample, CAUSAL_FEATURES[:5], whiten=True)
+    scaler = MedianStandardizer().fit(sample, CAUSAL_FEATURES[:5], whiten=False)
     X = scaler.transform(sample)
     y = fractional_targets(sample)
     sizes, starts = race_layout(sample["race_id"])
@@ -604,11 +614,9 @@ def math_fsum(values):
 def run_advanced_upgrade(repository_root, output_dir, bootstrap):
     output_dir = Path(output_dir)
     data_root = Path(repository_root) / "02_Analysis_Project"
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", pd.errors.PerformanceWarning)
-        panel, sample_summary = build_causal_upgrade_panel(
-            data_root / "data/races_raw.csv", data_root / "data/runners_raw.csv",
-        )
+    panel, sample_summary = build_causal_upgrade_panel(
+        data_root / "data/races_raw.csv", data_root / "data/runners_raw.csv",
+    )
     panel = prepare(panel)
     rolling = run_rolling_upgrade(panel)
     rolling["metrics"].to_csv(output_dir / "advanced_rolling_metrics.csv", index=False)

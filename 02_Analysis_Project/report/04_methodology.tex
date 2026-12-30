@@ -77,7 +77,7 @@ The frozen LightGBM comparator uses a binary log-loss objective with 350 trees, 
 The hyperparameters are fixed across fundamental and combined models to limit validation searching and isolate the effect of feature information. Four trained candidates arise: fundamental conditional logit, fundamental LightGBM, combined conditional logit, and combined LightGBM. The \emph{primary trained model} is the candidate with the lowest validation log loss; uniform and market remain benchmarks rather than candidates for this label. Combined conditional logit is selected with validation log loss 2.00168. Importantly, the calibrated market itself performs better on validation log loss (1.98864), so the selection terminology must not be misread as evidence that the trained model dominates the market.
 
 \subsection{Temperature calibration and evaluation metrics}\label{sec:methods-metrics}
-Temperature scaling adjusts an existing race probability vector using one positive parameter $T$:
+Temperature scaling adjusts an existing race probability vector using one positive parameter $T$\cite{guo2017calibration}:
 \begin{equation}
 p_{ri}(T)=\frac{p_{ri}^{1/T}}{\sum_{j=1}^{n_r}p_{rj}^{1/T}}.
 \label{eq:temperature}

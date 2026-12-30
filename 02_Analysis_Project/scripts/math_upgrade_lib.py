@@ -220,7 +220,7 @@ def fit_fundamental_oof(frame, features, penalties=FUNDAMENTAL_RIDGE_GRID, block
     predictions = {float(penalty): np.full(len(frame), np.nan) for penalty in penalties}
     trial_rows = []
     for block, (train, validation) in enumerate(expanding_blocks(frame, blocks=blocks), start=1):
-        scaler = MedianStandardizer().fit(train, features, whiten=True)
+        scaler = MedianStandardizer().fit(train, features, whiten=False)
         X_train = scaler.transform(train)
         X_validation = scaler.transform(validation)
         y_train = fractional_targets(train)
@@ -259,7 +259,10 @@ def _meeting_codes(frame: pd.DataFrame):
     return runner_codes, len(meetings)
 
 
-def incremental_information_tests(frame, log_market, log_fundamental, label) -> dict:
+def incremental_information_tests(
+    frame, log_market, log_fundamental, label,
+    oos_candidate_probabilities, oos_market_probabilities,
+) -> dict:
     y = fractional_targets(frame)
     race_ids = frame["race_id"].to_numpy()
     sizes, starts = race_layout(race_ids)
@@ -294,13 +297,14 @@ def incremental_information_tests(frame, log_market, log_fundamental, label) -> 
     score = float(scores[:, 1].sum())
     rao = score ** 2 / score_variance if score_variance > 0 else 0.0
 
-    calibrated_market = grouped_softmax(null.coefficients[0] * log_market, sizes, starts)
-    pooled = grouped_softmax(
-        alternative.coefficients[0] * log_market + alternative.coefficients[1] * log_fundamental,
-        sizes, starts,
-    )
-    loss_difference = race_log_loss_vector(pooled, y, sizes, starts) - race_log_loss_vector(
-        calibrated_market, y, sizes, starts,
+    candidate = np.asarray(oos_candidate_probabilities, dtype=float)
+    market = np.asarray(oos_market_probabilities, dtype=float)
+    if len(candidate) != len(frame) or len(market) != len(frame):
+        raise ValueError("Out-of-sample probability vectors must align with the evaluation frame.")
+    if not np.isfinite(candidate).all() or not np.isfinite(market).all():
+        raise ValueError("Out-of-sample probability vectors must be finite.")
+    loss_difference = race_log_loss_vector(candidate, y, sizes, starts) - race_log_loss_vector(
+        market, y, sizes, starts,
     )
     race_frame = frame[["race_id", "date"]].drop_duplicates("race_id").reset_index(drop=True)
     meeting_lookup = {meeting: index for index, meeting in enumerate(sorted(frame["date"].unique()))}
@@ -325,6 +329,9 @@ def incremental_information_tests(frame, log_market, log_fundamental, label) -> 
                                      0.5 * chi2.sf(boundary_statistic, 1)),
         "meeting_cluster_rao_score": float(rao),
         "rao_chi1_pvalue": float(chi2.sf(rao, 1)),
+        "dm_candidate_model": "Market-Offset Ridge",
+        "dm_market_model": "Calibrated Market",
+        "dm_prediction_origin": "development-fitted out-of-sample",
         "dm_log_loss_difference": mean_difference, "dm_standard_error": standard_error,
         "dm_t_statistic": float(dm),
         "dm_pvalue": float(2 * student_t.sf(abs(dm), max(1, meeting_count - 1))),

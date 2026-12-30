@@ -1,3 +1,3 @@
-feature,expected_sign,legacy_coefficient,upgraded_coefficient,legacy_sign_reversal,upgraded_sign_reversal,expected_sign_preserved,sign_reversal_eliminated
-jockey_win_rate,1,0.07024540150095482,0.06121219308391441,False,False,True,False
-horse_last3_finish,-1,-0.2699763873522142,-0.17071004732696723,False,False,True,False
+feature,expected_sign,legacy_model,upgraded_model,legacy_coefficient,upgraded_coefficient,legacy_sign_reversal,upgraded_sign_reversal,expected_sign_preserved,sign_reversal_eliminated
+jockey_win_rate,1,Combined Logit,Market-Offset Ridge,-0.052872623729121535,-0.055465697819026265,True,True,False,False
+horse_last3_finish,-1,Combined Logit,Market-Offset Ridge,0.032417862956941546,-0.00014899528847294263,True,False,True,True

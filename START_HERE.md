@@ -65,19 +65,19 @@ The rolling predictions jointly select **pooled gamma = 0**. The 2025/26 shrinka
 
 ## Advanced mathematical upgrade
 
-The complete driver also implements market-offset ridge, chronological multi-block Benter pools, fractional dead-heat targets, causal continuous/pace features with training-only whitening, custom grouped-softmax LightGBM, delta-method standard errors, LCB/fractional-Kelly wagering controls, and simplex-box live-stake identification. The frozen raw data and baseline result files are read-only inputs.
+The complete driver also implements market-offset ridge, chronological multi-block Benter pools, fractional dead-heat targets, causal continuous/pace features with standard Tikhonov ridge and domain orthogonalization, custom grouped-softmax LightGBM, delta-method standard errors, LCB/fractional-Kelly wagering controls, and simplex-box live-stake identification. The frozen raw data and baseline result files are read-only inputs.
 
 | Advanced result | Verified value |
 |---|---:|
-| Large-penalty market-calibration error | 6.66 × 10⁻⁷ |
-| Pooled unconstrained alpha / LRT p-value | −0.0607 / 0.0197 |
-| Pooled nonnegative alpha / DM p-value | 0 / 0.1520 |
+| Large-penalty market-calibration error | 6.12 × 10⁻⁷ |
+| Pooled unconstrained alpha / LRT p-value | −0.1344 / 0.0073 |
+| Pooled nonnegative alpha / out-of-sample DM p-value | 0 / 0.7674 |
 | Custom race-softmax LightGBM test log loss | 2.031498 |
-| Upgraded design condition number / maximum VIF | 1.000000 / 1.000000 |
+| Unwhitened design condition number / maximum VIF | 14.371919 / 15.217163 |
 | Race 5 feasible snapshots | 16 / 16 |
 | Race 5 naive closure residual range | +0.9821% to +2.1179% |
 
-The pooled LRT and robust score findings concern a negative unconstrained coefficient, not beneficial positive incremental information. Uncertainty-aware fundamental wagering loses about 40%, while the market-offset model places no positive-edge bets. Compact outputs are under `02_Analysis_Project/results/semester2_upgrade/`.
+The pooled LRT and robust score findings concern a negative unconstrained coefficient, not beneficial positive incremental information. DM uses only development-fitted out-of-sample Market-Offset Ridge and calibrated-market predictions. Uncertainty-aware fundamental wagering loses about 35–44%; the market-offset model places only two unshrunk bets at edge 0.05 and none under higher uncertainty multipliers. Compact outputs are under `02_Analysis_Project/results/semester2_upgrade/`.
 
 ## Money-flow extension
 

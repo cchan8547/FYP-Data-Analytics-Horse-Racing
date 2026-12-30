@@ -25,7 +25,7 @@ The frozen Combined Logit test result is approximately market-comparable, with p
 | 2023/24 | 2.020817 | 2.027578 | 2.020477 | 0.067586 |
 | 2024/25 | 1.988741 | 2.002172 | 1.990301 | 0.238490 |
 
-The rolling predictions jointly select **pooled gamma = 0**, so the 2025/26 shrinkage candidate falls back exactly to the calibrated market (log loss **2.032094**). Stable incremental information has not been established. These historical results do not establish future performance or betting executability. The advanced pooled unconstrained Benter fit has alpha = −0.0607 (LRT p = 0.0197), while the nonnegative estimate is zero and the paired DM p-value is 0.1520. Custom grouped-softmax LightGBM attains test log loss **2.031498**, and all 16 Race 5 simplex-box snapshots admit budget-closing projections and a monotone stake reconstruction.
+The rolling predictions jointly select **pooled gamma = 0**, so the 2025/26 shrinkage candidate falls back exactly to the calibrated market (log loss **2.032094**). Stable incremental information has not been established. These historical results do not establish future performance or betting executability. The advanced pooled unconstrained Benter fit has alpha = −0.1344 (LRT p = 0.0073), while the nonnegative estimate is zero and the development-fitted out-of-sample DM p-value is 0.7674. Custom grouped-softmax LightGBM attains test log loss **2.031498**, and all 16 Race 5 simplex-box snapshots admit budget-closing projections and a monotone stake reconstruction.
 
 ## Quickstart
 

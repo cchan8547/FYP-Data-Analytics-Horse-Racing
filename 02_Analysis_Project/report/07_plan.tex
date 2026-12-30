@@ -23,7 +23,7 @@ Let $q_{ri}$ be normalized market probability and let $z_{ri}$ contain standardi
 +\frac{\lambda}{2}\lVert\beta\rVert_2^2\right],\qquad \lambda_\tau=0.
 \label{eq:market-offset-objective}
 \end{align}
-The fundamental grid is $\{0.01,0.05,0.1,0.25,0.5,1,2,5\}$, and the market-offset grid extends through $25$.
+The fundamental grid is $\{0.01,0.05,0.1,0.25,0.5,1,2,5\}$, and the market-offset grid extends through $25$. This is ordinary Tikhonov ridge in the standardized feature coordinates\cite{hoerl1970ridge}: no ZCA or covariance whitening is applied. Such whitening would turn the intended $\lVert\beta\rVert_2^2$ penalty into a covariance-weighted penalty in original coordinates and amplify low-singular-value directions.
 
 \begin{tcolorbox}[researchbox]
 \textbf{Proposition (calibrated-market limit).} For finite data and a finite market logit optimum, $\lambda\to\infty$ implies $\widehat\beta(\lambda)\to0$ and $\widehat\tau(\lambda)\to\tau_{\mathrm{mkt}}=1/T_{\mathrm{market}}$.
@@ -38,7 +38,7 @@ p_{ri}^{\mathrm{pool}}=\operatorname{softmax}_{i}
 \end{equation}
 The second stage is fitted in both nonnegative ($\alpha\geq0$) and unconstrained ($\alpha\in\mathbb R$) forms. The fundamental model is then refit on full development data, while the frozen second-stage weights are applied to its outer-fold predictions\cite{benter1994}.
 
-At $\lambda=10^6$, the market-offset diagnostic has maximum absolute fundamental coefficient $7.33\times10^{-8}$ and market-calibration absolute error $6.66\times10^{-7}$. Its validation log loss is 2.058943 and fitted market weight 1.037288, whereas isotropic ridge attains 2.468167 with market weight $8.22\times10^{-7}$. Full-development Fold 1 calibration gives $\tau_{\mathrm{mkt}}=1.037287$, avoiding the terminal-summer value 1.1803; the corresponding 2022/23 calibrated-market log loss is 1.965073 rather than 1.987697 under the old inner split.
+At $\lambda=10^6$, the market-offset diagnostic has maximum absolute fundamental coefficient $8.13\times10^{-8}$ and market-calibration absolute error $6.12\times10^{-7}$. Its validation log loss is 2.058943 and fitted market weight 1.037288, whereas isotropic ridge attains 2.468164 with market weight $8.22\times10^{-7}$. Full-development Fold 1 calibration gives $\tau_{\mathrm{mkt}}=1.037287$, avoiding the terminal-summer value 1.1803; the corresponding 2022/23 calibrated-market log loss is 1.965073 rather than 1.987697 under the old inner split.
 
 \begin{table}[htbp]
 \centering
@@ -48,10 +48,10 @@ At $\lambda=10^6$, the market-offset diagnostic has maximum absolute fundamental
 \toprule
 \textbf{Evaluation} & \textbf{Market} & \textbf{Market-offset} & \textbf{Benter $\alpha\geq0$} & \textbf{Benter free $\alpha$} \\
 \midrule
-2022/23 & 1.965073 & 2.066146 & 1.979290 & 1.979290 \\
-2023/24 & 2.021006 & 2.019774 & 2.021806 & 2.021806 \\
-2024/25 & 1.988671 & 2.001776 & 1.988649 & 1.988799 \\
-2025/26 hold-out & 2.034371 & 2.034058 & 2.034550 & 2.033211 \\
+2022/23 & 1.965073 & 1.964438 & 1.969339 & 1.969339 \\
+2023/24 & 2.021006 & 2.020335 & 2.021033 & 2.020811 \\
+2024/25 & 1.988671 & 1.989278 & 1.988649 & 1.986730 \\
+2025/26 hold-out & 2.034371 & 2.032637 & 2.034550 & 2.032441 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -68,7 +68,7 @@ For each outer fold, the pooled rolling folds, and the untouched 2025/26 evaluat
 W=2\{\ell_1(\widehat\tau,\widehat\alpha)-\ell_0(\tau_0,0)\}.
 \label{eq:wilks}
 \end{equation}
-The unconstrained alternative gives the usual $\chi^2_1$ reference. For the nonnegative alternative, the reported boundary reference is $0.5\chi^2_0+0.5\chi^2_1$.
+The unconstrained alternative gives the usual $\chi^2_1$ reference. For the nonnegative alternative, the reported boundary reference is $0.5\chi^2_0+0.5\chi^2_1$\cite{self1987}.
 
 The Rao score test is evaluated only at the null. If $u_{g,\tau}$ and $u_{g,\alpha}$ are meeting-level score sums and $I$ is the null Fisher information, define the nuisance-adjusted cluster scores
 \begin{equation}
@@ -77,7 +77,7 @@ The Rao score test is evaluated only at the null. If $u_{g,\tau}$ and $u_{g,\alp
 S=\frac{(\sum_g u_{g,\alpha})^2}{\sum_g\widetilde u_{g,\alpha}^{\,2}}.
 \label{eq:cluster-score}
 \end{equation}
-This meat estimator retains within-meeting dependence while accounting for estimation of $\tau$. The paired studentized comparison uses per-race losses $d_r=LL_r^{\mathrm{pool}}-LL_r^{\mathrm{market}}$. For meeting sums $D_g=\sum_{r\in g}d_r$ and race counts $N_g$, the influence terms $D_g-\bar dN_g$ give a meeting-robust standard error and a Diebold--Mariano-type $t$ statistic with $G-1$ degrees of freedom.
+This meat estimator retains within-meeting dependence while accounting for estimation of $\tau$. The paired studentized comparison instead uses per-race losses $d_r=LL_r^{\mathrm{offset}}-LL_r^{\mathrm{market}}$ from the frozen development-fitted Market-Offset Ridge and calibrated-market predictions on each later outer fold. It therefore evaluates genuine out-of-sample forecast differences rather than refitting an encompassing model on the evaluation outcomes, avoiding the nested in-sample degeneracy associated with likelihood-based model-selection comparisons\cite{diebold1995,vuong1989}. For meeting sums $D_g=\sum_{r\in g}d_r$ and race counts $N_g$, the influence terms $D_g-\bar dN_g$ give a meeting-robust standard error and a Diebold--Mariano-type $t$ statistic with $G-1$ degrees of freedom.
 
 \begin{table}[htbp]
 \centering
@@ -87,14 +87,14 @@ This meat estimator retains within-meeting dependence while accounting for estim
 \toprule
 \textbf{Evaluation} & \textbf{Free $\widehat\alpha$} & \textbf{LRT $p$} & \textbf{Boundary $p$} & \textbf{Score $p$} & \textbf{DM $p$} \\
 \midrule
-2022/23 & $-0.0632$ & 0.2220 & 1.0000 & 0.0797 & 0.3535 \\
-2023/24 & $-0.0571$ & 0.2650 & 1.0000 & 0.1013 & 0.4104 \\
-2024/25 & $-0.0587$ & 0.1244 & 1.0000 & 0.1552 & 0.4267 \\
-Pooled rolling & $-0.0607$ & 0.0197 & 1.0000 & 0.0073 & 0.1520 \\
-2025/26 hold-out & $-0.1800$ & 0.0576 & 1.0000 & 0.0689 & 0.3594 \\
+2022/23 & $+0.0301$ & 0.7644 & 0.3822 & 0.7527 & 0.6677 \\
+2023/24 & $-0.2254$ & 0.0079 & 1.0000 & 0.0046 & 0.5320 \\
+2024/25 & $-0.1471$ & 0.0670 & 1.0000 & 0.0657 & 0.6732 \\
+Pooled rolling & $-0.1344$ & 0.0073 & 1.0000 & 0.0055 & 0.7674 \\
+2025/26 hold-out & $-0.1533$ & 0.0481 & 1.0000 & 0.0560 & 0.0915 \\
 \bottomrule
 \end{tabular}
-\source{LRT uses the unconstrained alternative; the boundary column uses $\alpha\geq0$. Every constrained outer estimate is zero. The pooled unconstrained LRT and score results concern a negative coefficient, not evidence of beneficial positive incremental information. No paired DM result rejects equal race loss at 5\%.}
+\source{LRT uses the unconstrained alternative; the boundary column uses $\alpha\geq0$. The pooled unconstrained LRT and score results concern a negative coefficient, not evidence of beneficial positive incremental information. DM compares development-fitted Market-Offset Ridge with calibrated Market out of sample and does not reject equal race loss at 5\% in any evaluation.}
 \end{table}
 
 \subsection{Causal geometry, continuous form, and fractional outcomes}\label{sec:plan-features}
@@ -104,7 +104,7 @@ P_1(u)=u-\tfrac12,\qquad P_2(u)=(u-\tfrac12)^2-\tfrac1{12},
 \qquad \int_0^1P_1(u)P_2(u)\,du=0.
 \label{eq:legendre}
 \end{equation}
-Static $1/12$ prior centering is replaced by $\bar m_{<t}=|\{s<t\}|^{-1}\sum_{s<t}n_s^{-1}$. Course and distance records are shrunk hierarchically toward the horse's own prior career rate $w_h$ and enter as $\Delta_w=w_{\mathrm{context}}-w_h$. To remove residual short/long-EWMA and interaction collinearity without using validation outcomes, the standardized training design $Z$ is transformed by a symmetric training-only whitener. If $n^{-1}Z^\top Z=VS^2V^\top$, then $Z^*=ZVS^{-1}V^\top$ and $n^{-1}(Z^*)^\top Z^*=I$; the same fitted transform is applied to later observations. Consequently the upgraded 53-column design has condition number 1.000000, maximum off-diagonal $|\rho|<10^{-14}$, and VIF 1.000000, compared with 23.736960, 0.968419, and 47.063414 for the legacy design. Jockey win-rate and recent-finish coefficients retain their expected positive and negative signs.
+Static $1/12$ prior centering is replaced by $\bar m_{<t}=|\{s<t\}|^{-1}\sum_{s<t}n_s^{-1}$. Course and distance records are shrunk hierarchically toward the horse's own prior career rate $w_h$ and enter as $\Delta_w=w_{\mathrm{context}}-w_h$. Domain orthogonalization replaces raw 90-day ratings by $R_{90}-R_{270}$, centers the weight--distance interaction as $\mathrm{weight}_{\mathrm{rel}}(\mathrm{distance}_{\mathrm{km}}-1.4)$, and retains contextual/connection excess residuals rather than duplicated place/finish measures. No covariance whitening is used. The resulting 51-column design has condition number 14.371919, smallest singular value 0.174541, maximum pairwise $|\rho|=0.867169$, and maximum VIF 15.217163, all improving materially on the legacy values 23.736960, 0.117719, 0.968419, and 47.063414. In the penalty-0.01 Combined Logit sign audit, jockey win rate is $-0.052873$ and recent finish is $+0.032418$, both contrary to their domain signs. Market-Offset Ridge corrects recent finish to $-0.000149$ but leaves jockey win rate negative at $-0.055466$; the table therefore records only the recent-finish reversal as eliminated rather than claiming both coefficients are repaired.
 
 Lengths behind winner are parsed from margins, abbreviations, and mixed fractions and capped at 25. Within each historical course--surface--distance race, finishing-time and LBW residuals are standardized; only their prior values enter later horse ratings. For half-life $h$ and elapsed days $\Delta_{sj}$, each rating uses
 \begin{equation}
@@ -113,7 +113,7 @@ R_{rj}(h)=\frac{\sum_{s<t_r}\omega_{sj}(h)v_{sj}}{\sum_{s<t_r}\omega_{sj}(h)},
 \qquad h\in\{90,270\}.
 \label{eq:ewma}
 \end{equation}
-Separate prior PU, UR, FE, DNF, and DISQ histories retain distinct non-completion mechanisms. The warm-up table contrasts all rolling folds with aggregation that excludes the first outer fold while retaining earlier observations as feature burn-in.
+The model retains the 270-day level and the causal short-minus-long trend $R_{90}-R_{270}$ instead of inserting two nearly duplicate raw ratings. Separate prior PU, UR, FE, DNF, and DISQ histories retain distinct non-completion mechanisms. The warm-up table contrasts all rolling folds with aggregation that excludes the first outer fold while retaining earlier observations as feature burn-in.
 
 Prior running-position sequences generate early pace $E_{ri}$ and late-kick gain $L_{ri}$. If $a_1$ is the first call and $a_{-2},a_{-1}$ are the penultimate and final normalized ranks, $E=(a_1-1)/(n-1)$ and $L=a_{-2}-a_{-1}$. Rival front-runner congestion is
 \begin{equation}
@@ -128,7 +128,7 @@ y_{ri}=\frac{\mathbf1\{i\in W_r\}}{|W_r|},\qquad \sum_i y_{ri}=1,
 \qquad \nabla\mathcal L=R^{-1}X^\top(p-y).
 \label{eq:dead-heat}
 \end{equation}
-Thus all \num{4214} starter races and seven dead heats enter the upgraded likelihood, while the exact \num{4207}-race single-winner sample remains available for frozen matched comparisons.
+Thus all \num{4214} starter races and seven dead heats enter the upgraded likelihood, while the exact \num{4207}-race single-winner sample remains available for frozen matched comparisons. The 2025/26 calibrated-market log loss of 2.034371 uses 865 starter races, including three dead heats whose fractional targets have a positive $\log 2$ entropy lower bound, so it is not directly interchangeable with the 862-race single-winner baseline value 2.032094.
 
 \subsection{Custom grouped-softmax LightGBM}\label{sec:plan-lightgbm}
 For boosting output $f_{ri}$ and market offset $\tau_{\mathrm{mkt}}\log q_{ri}$, the custom objective uses
@@ -166,9 +166,9 @@ g_{ri}=p_{ri}\left(x_{ri}-\sum_jp_{rj}x_{rj}\right),
 \qquad SE(p_{ri})=\sqrt{g_{ri}^{\top}H^{-1}g_{ri}}.
 \label{eq:delta-se}
 \end{equation}
-LCB value betting selects only if $(p_{ri}-\kappa SE(p_{ri}))d_{ri}-1>e$, with $e\in\{0,0.05\}$ and $\kappa\in\{0,0.5,1,1.645\}$. The uncertainty-shrunk quarter-Kelly rule uses the same lower probability, positive-part Kelly fraction, and a bankroll cap. Both the market-offset and fundamental conditional-logit models are evaluated to distinguish a market-close forecast from a deliberate model--market disagreement stress test. All 88 hold-out meetings enter 5,000 cluster bootstrap draws, including meetings with no bet. Percentile and BCa intervals accompany drawdown and profit after removing the largest winning return.
+LCB value betting selects only if $(p_{ri}-\kappa SE(p_{ri}))d_{ri}-1>e$, with $e\in\{0,0.05\}$ and $\kappa\in\{0,0.5,1,1.645\}$. The uncertainty-shrunk quarter-Kelly rule uses the same lower probability, positive-part Kelly fraction, and a bankroll cap\cite{kelly1956,baker2013}. Both the market-offset and fundamental conditional-logit models are evaluated to distinguish a market-close forecast from a deliberate model--market disagreement stress test. All 88 hold-out meetings enter 5,000 cluster bootstrap draws, including meetings with no bet. Percentile and BCa intervals accompany drawdown and profit after removing the largest winning return\cite{efron1987}.
 
-The market-offset model places no bets at either edge threshold, even with $\kappa=0$, because its probabilities remain too close to normalized market prices to overcome overround. The fundamental stress test does select runners but loses heavily. At edge 0.05, its unshrunk flat-stake rule places 832 bets with ROI $-39.38\%$ and BCa interval $[-60.40\%,-9.08\%]$. Increasing $\kappa$ to 1.645 reduces coverage to 730 bets, with ROI $-42.96\%$ and interval $[-65.52\%,-8.19\%]$. Uncertainty-shrunk quarter Kelly at $\kappa=1$ places 780 bets and has ROI $-42.82\%$; removing the largest winning return makes every reported variant worse. These controls therefore reject a winner's-curse rescue narrative rather than manufacturing profitability.
+At edge 0.05 and $\kappa=0$, the market-offset model places only two bets; both higher-uncertainty multipliers and all quarter-Kelly cells place none. This tiny selection cannot support an economic conclusion. The fundamental stress test selects broadly but loses heavily: its unshrunk flat-stake rule places 826 bets with ROI $-35.08\%$ and BCa interval $[-55.21\%,-7.62\%]$. Increasing $\kappa$ to 1.645 reduces coverage to 714 bets, with ROI $-42.44\%$ and interval $[-63.70\%,-11.03\%]$. Uncertainty-shrunk quarter Kelly at $\kappa=1$ places 784 bets and has ROI $-42.06\%$; removing the largest winning return makes every reported variant worse. These controls therefore reject a winner's-curse rescue narrative rather than manufacturing profitability.
 
 \subsection{Simplex-box identification of live stakes}\label{sec:plan-polytope}
 Let $T_t$ be observed WIN pool investment, $r=0.825$, and $\widetilde d_{i,t}$ displayed decimal odds. Under floor truncation with increment $\Delta(\widetilde d)=0.1$ below ten and $1$ at ten or above,

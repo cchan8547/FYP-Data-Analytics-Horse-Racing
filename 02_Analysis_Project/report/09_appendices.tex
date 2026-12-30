@@ -75,22 +75,22 @@ Table~\ref{tab:ridge-appendix} extracts the Fold 1 multi-block validation path. 
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 $\lambda$ & Log loss & Market weight & Log loss & Market weight \\
 \midrule
-0.01 & 2.134302 & 1.072181 & 2.136256 & 1.116441 \\
-0.10 & 2.113301 & 0.828323 & 2.117010 & 1.115694 \\
-1.00 & 2.134041 & 0.357654 & 2.069142 & 1.102426 \\
-5.00 & 2.285097 & 0.127087 & 2.059018 & 1.092060 \\
-25.00 & 2.416102 & 0.031037 & 2.060088 & 1.088101 \\
-$10^6$ & 2.468167 & $8.22\times10^{-7}$ & 2.058943 & 1.037288 \\
+0.01 & 2.121842 & 1.074644 & 2.123620 & 1.118582 \\
+0.10 & 2.091450 & 0.810297 & 2.092081 & 1.105306 \\
+1.00 & 2.119219 & 0.301408 & 2.064901 & 1.092437 \\
+5.00 & 2.205367 & 0.105731 & 2.060253 & 1.087430 \\
+25.00 & 2.353109 & 0.028942 & 2.060640 & 1.086514 \\
+$10^6$ & 2.468164 & $8.22\times10^{-7}$ & 2.058943 & 1.037288 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The 53-feature training-only whitened design has unit singular values and condition number 1.000000. Its maximum pairwise absolute off-diagonal correlation is below $10^{-14}$ and both maximum and median VIF are 1.000000. The legacy 36-feature design has condition number 23.736960, smallest singular value 0.117719, maximum pairwise $|\rho|=0.968419$, and maximum VIF 47.063414. The sign audit finds positive jockey win-rate and negative recent-finish coefficients in both fits; no spurious sign reversal is introduced by the upgrade.
+The 51-feature domain-orthogonalized design uses ordinary Tikhonov ridge without covariance whitening. It has condition number 14.371919, smallest singular value 0.174541, maximum pairwise $|\rho|=0.867169$, maximum VIF 15.217163, and median VIF 2.653701. The legacy 36-feature design has condition number 23.736960, smallest singular value 0.117719, maximum pairwise $|\rho|=0.968419$, and maximum VIF 47.063414. In the penalty-0.01 sign audit, Combined Logit has reversed jockey win-rate and recent-finish signs ($-0.052873$ and $+0.032418$). Market-Offset Ridge gives $-0.055466$ and $-0.000149$: the recent-finish reversal is eliminated, while the jockey coefficient remains negative and is reported as such.
 
 \subsection{Fractional likelihood and uncertainty evidence}\label{app:uncertainty-evidence}
 All seven dead heats have fractional target sums exactly equal to one. The maximum analytic-versus-finite-difference gradient error on the dead-heat diagnostic is $3.01\times10^{-10}$. The custom race-softmax gradient and diagonal Hessian are additionally checked coordinate by coordinate against central finite differences. Delta-method standard errors are positive on the hold-out and invariant under an invertible diagonal design reparameterization in the unit tests.
 
-For the fundamental model at edge 0.05, flat-stake LCB variants with $\kappa=0,0.5,1,1.645$ place 832, 815, 780, and 730 bets and realize ROI $-39.38\%$, $-40.85\%$, $-45.91\%$, and $-42.96\%$, respectively. Their BCa intervals all remain below zero. The corresponding market-offset variants place zero bets, so ROI is undefined rather than zero by assumption. This explicit empty-set accounting prevents an unbet strategy from being misreported as break-even.
+For the fundamental model at edge 0.05, flat-stake LCB variants with $\kappa=0,0.5,1,1.645$ place 826, 806, 784, and 714 bets and realize ROI $-35.08\%$, $-37.67\%$, $-44.01\%$, and $-42.44\%$, respectively. Their BCa intervals all remain below zero. The corresponding market-offset variants place 2, 0, 0, and 0 bets. The single two-bet ROI is not treated as meaningful evidence, and empty strategies have undefined rather than zero ROI by assumption.
 
 \subsection{Sha Tin Race 5 simplex-box table}\label{app:race5-polytope}
 Table~\ref{tab:race5-snapshots} summarizes four of the 16 snapshots. Lower and upper sums are computed from the exact simplex-intersected coordinate ranges, so their bracketing of the observed total is necessary for feasibility. All 16 snapshots, not only the displayed subset, are feasible and jointly admit non-decreasing cumulative stakes.
@@ -165,7 +165,7 @@ tectonic -X compile main.tex
 \centering
 \caption{Key reproducibility artifacts}\label{tab:artifacts}
 \small
-\begin{tabularx}{\textwidth}{L{5.6cm} Y}
+\begin{tabularx}{\textwidth}{L{7.2cm} Y}
 \toprule
 \textbf{Path} & \textbf{Contents} \\
 \midrule

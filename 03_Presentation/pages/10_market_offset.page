@@ -31,11 +31,11 @@ elements:
       color: "$ink"
       lineHeight: 1.28
       text: |
-        <p><strong>Pooled free α = −0.0607</strong></p>
-        <p>Wilks LRT 5.434 · p = 0.0197</p>
-        <p>Cluster score p = 0.0073 · DM p = 0.1520</p>
+        <p><strong>Pooled free α = −0.1344</strong></p>
+        <p>Wilks LRT 7.194 · p = 0.0073</p>
+        <p>Cluster score p = 0.0055 · out-of-sample DM p = 0.7674</p>
         <p style="margin-top:8px"><strong>Nonnegative α = 0</strong> · boundary p = 1.0000</p>
-        <p style="margin-top:8px">Hold-out free α = −0.1800 · LRT p = 0.0576</p>
+        <p style="margin-top:8px">Hold-out free α = −0.1533 · LRT p = 0.0481</p>
   - {elementId: calibration-box, elementType: shape, bounds: [630, 315, 282, 70], shapeName: roundRect, adjustments: [9000], fill: {type: solid, color: "#DCEEE8"}, border: {style: solid, width: 1, color: "$teal"}}
   - elementId: calibration
     elementType: text
@@ -46,7 +46,7 @@ elements:
       lineHeight: 1.25
       text: |
         <p><strong>Fold 1 full-development τ = 1.0373</strong></p>
-        <p>replaces summer-only 1.1803; outer market LL = 1.9651</p>
+        <p>replaces summer-only 1.1803; Fold 1 market-offset LL = 1.9644</p>
   - elementId: booster
     elementType: text
     bounds: [638, 401, 274, 66]

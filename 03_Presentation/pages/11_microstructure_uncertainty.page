@@ -63,10 +63,10 @@ elements:
       color: "$ink"
       lineHeight: 1.3
       text: |
-        <p><strong>Market-offset model:</strong> zero bets at both edge thresholds—even with κ = 0.</p>
+        <p><strong>Market-offset model:</strong> two unshrunk bets at edge 5%; no bets under higher uncertainty multipliers.</p>
         <p style="margin-top:9px"><strong>Fundamental stress test, edge 5%:</strong></p>
-        <p>κ = 0 · 832 bets · ROI <strong>−39.38%</strong></p>
-        <p>κ = 1.645 · 730 bets · ROI <strong>−42.96%</strong></p>
+        <p>κ = 0 · 826 bets · ROI <strong>−35.08%</strong></p>
+        <p>κ = 1.645 · 714 bets · ROI <strong>−42.44%</strong></p>
         <p style="margin-top:9px">BCa intervals remain below zero; removing the largest winning return worsens every variant.</p>
   - {elementId: bootstrap-box, elementType: shape, bounds: [48, 456, 864, 30], shapeName: roundRect, adjustments: [8000], fill: {type: solid, color: "#DCEEE8"}}
   - elementId: bootstrap
