@@ -60,6 +60,78 @@ Combined LightGBM & Top-one rate & $-0.116$ pp & $[-2.191,+2.050]$ pp \\
 \end{tabular}
 \end{table}
 
+\section{Advanced Mathematical Numerical Evidence}\label{app:advanced-evidence}
+
+\subsection{Ridge-path and design diagnostics}\label{app:ridge-evidence}
+Table~\ref{tab:ridge-appendix} extracts the Fold 1 multi-block validation path. The isotropic market weight collapses with the penalty, whereas the unpenalized market coefficient remains near its calibrated value. The final row is a numerical limit check, not a selectable hyperparameter.
+
+\begin{table}[htbp]
+\centering
+\caption{Isotropic and market-prior ridge diagnostics}\label{tab:ridge-appendix}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{2}{c}{\textbf{Isotropic}} & \multicolumn{2}{c}{\textbf{Market-prior}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\lambda$ & Log loss & Market weight & Log loss & Market weight \\
+\midrule
+0.01 & 2.121842 & 1.074644 & 2.123620 & 1.118582 \\
+0.10 & 2.091450 & 0.810297 & 2.092081 & 1.105306 \\
+1.00 & 2.119219 & 0.301408 & 2.064901 & 1.092437 \\
+5.00 & 2.205367 & 0.105731 & 2.060253 & 1.087430 \\
+25.00 & 2.353109 & 0.028942 & 2.060640 & 1.086514 \\
+$10^6$ & 2.468164 & $8.22\times10^{-7}$ & 2.058943 & 1.037288 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 51-feature domain-orthogonalized design uses ordinary Tikhonov ridge without covariance whitening. It has condition number 14.371919, smallest singular value 0.174541, maximum pairwise $|\rho|=0.867169$, maximum VIF 15.217163, and median VIF 2.653701. The legacy 36-feature design has condition number 23.736960, smallest singular value 0.117719, maximum pairwise $|\rho|=0.968419$, and maximum VIF 47.063414. In the penalty-0.01 sign audit, Combined Logit has reversed jockey win-rate and recent-finish signs ($-0.052873$ and $+0.032418$). Market-Offset Ridge gives $-0.055466$ and $-0.000149$: the recent-finish reversal is eliminated, while the jockey coefficient remains negative and is reported as such.
+
+\subsection{Fractional likelihood and uncertainty evidence}\label{app:uncertainty-evidence}
+All seven dead heats have fractional target sums exactly equal to one. The maximum analytic-versus-finite-difference gradient error on the dead-heat diagnostic is $3.01\times10^{-10}$. The custom race-softmax gradient and diagonal Hessian are additionally checked coordinate by coordinate against central finite differences. Delta-method standard errors are positive on the hold-out and invariant under an invertible diagonal design reparameterization in the unit tests.
+
+For the fundamental model at edge 0.05, flat-stake LCB variants with $\kappa=0,0.5,1,1.645$ place 826, 806, 784, and 714 bets and realize ROI $-35.08\%$, $-37.67\%$, $-44.01\%$, and $-42.44\%$, respectively. Their BCa intervals all remain below zero. The corresponding market-offset variants place 2, 0, 0, and 0 bets. The single two-bet ROI is not treated as meaningful evidence, and empty strategies have undefined rather than zero ROI by assumption.
+
+\subsection{Sha Tin Race 5 simplex-box table}\label{app:race5-polytope}
+Table~\ref{tab:race5-snapshots} summarizes four of the 16 snapshots. Lower and upper sums are computed from the exact simplex-intersected coordinate ranges, so their bracketing of the observed total is necessary for feasibility. All 16 snapshots, not only the displayed subset, are feasible and jointly admit non-decreasing cumulative stakes.
+
+\begin{table}[htbp]
+\centering
+\caption{Race 5 simplex-box feasibility and truncation residuals}\label{tab:race5-snapshots}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrc}
+\toprule
+\textbf{Observed UTC} & \textbf{Pool HK\$m} & \textbf{Naive residual} & \textbf{$\sum B^{\min}$ HK\$m} & \textbf{$\sum B^{\max}$ HK\$m} & \textbf{Feasible} \\
+\midrule
+06:48:53.813 & 4.816135 & 1.5376\% & 4.715301 & 4.890186 & Yes \\
+06:54:32.333 & 5.248385 & 2.1179\% & 5.162303 & 5.359540 & Yes \\
+07:00:12.424 & 5.947223 & 0.9821\% & 5.779990 & 6.005633 & Yes \\
+07:05:54.407 & 8.594759 & 1.6397\% & 8.401571 & 8.735690 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the final snapshot, representative runner intervals and projections are shown below in HK\$ thousands. Runner 1 has displayed odds 5.0, Runner 2 has 26.0, Runner 3 has 11.0, and Runner 4 has 7.3.
+
+\begin{table}[htbp]
+\centering
+\caption{Final-snapshot runner stake intervals and convex projections}\label{tab:race5-runners}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+\textbf{Runner} & \textbf{Box lower} & \textbf{Box upper} & \textbf{Simplex interval} & \textbf{Euclidean} & \textbf{KL} \\
+\midrule
+1 & 1,390.329 & 1,418.135 & [1,390.329, 1,418.135] & 1,403.322 & 1,394.792 \\
+2 & 262.618 & 272.718 & [262.618, 272.718] & 262.618 & 268.229 \\
+3 & 590.890 & 644.607 & [590.890, 644.607] & 629.794 & 633.996 \\
+4 & 958.200 & 971.326 & [958.200, 971.326] & 958.200 & 958.200 \\
+\bottomrule
+\end{tabular}
+\source{All values are market-implied set-valued reconstructions, not ticket-level transactions. Across all snapshots, maximum absolute budget error is $9.32\times10^{-10}$ HK\$ for Euclidean projection and $1.65\times10^{-7}$ HK\$ for KL projection.}
+\end{table}
+
 \section{Reproducibility Guide}\label{app:reproduction}
 The source package separates collection, analysis, visualization, and reporting. The \texttt{data/} directory contains fixture, raw race, raw runner, coverage, manifest, and engineered-panel files; \texttt{results/} contains every table used in the report; and \texttt{figures/} contains the rendered ECharts images. The \texttt{report/} directory contains the split \LaTeX{} files and bibliography. Original compressed HTML pages are retained in the working archive but are not required to rerun the analysis from the included raw CSV files.
 
@@ -75,8 +147,13 @@ python3 scripts/analyze.py
 # Render static ECharts figures
 python3 scripts/make_figures.py
 
-# Run privacy tests and the public-content audit
+# Run the complete rolling and mathematical upgrade
+python3 scripts/semester2_upgrade.py --bootstrap 5000
+python3 scripts/make_upgrade_figures.py
+
+# Run analysis, microstructure, and privacy tests
 python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s ../04_Money_Flow_Prototype/tests -v
 python3 scripts/privacy_audit.py
 
 # Compile the report from the report directory
@@ -88,7 +165,7 @@ tectonic -X compile main.tex
 \centering
 \caption{Key reproducibility artifacts}\label{tab:artifacts}
 \small
-\begin{tabularx}{\textwidth}{L{5.6cm} Y}
+\begin{tabularx}{\textwidth}{L{7.2cm} Y}
 \toprule
 \textbf{Path} & \textbf{Contents} \\
 \midrule
@@ -103,6 +180,14 @@ tectonic -X compile main.tex
 \path{results/bets_*.csv} & Auditable selection-level betting ledgers. \\
 \path{results/betting_sensitivity.csv} & Complete edge/odds-cap grid with sample sizes. \\
 \path{results/feature_importance.json} & LightGBM gain values and conditional-logit coefficients. \\
+\path{results/semester2_upgrade/rolling_origin_metrics.csv} & Expanding-window market, Combined Logit, and shrinkage results. \\
+\path{results/semester2_upgrade/semester2_upgrade_summary.json} & Chronology, fitted parameters, baseline-reproduction check, and interpretation limits. \\
+\path{results/semester2_upgrade/isotropic_vs_market_prior_ridge.csv} & Multi-block isotropic/market-prior paths and the numerical calibrated-market limit. \\
+\path{results/semester2_upgrade/incremental_information_tests.csv} & Wilks, boundary, robust score, and paired studentized inference for every evaluation. \\
+\path{results/semester2_upgrade/collinearity_diagnostics.csv} & Singular values, condition numbers, correlations, and VIF summaries. \\
+\path{results/semester2_upgrade/lgbm_softmax_offset_comparison.csv} & Frozen binary-normalized and custom grouped-softmax booster comparison. \\
+\path{results/semester2_upgrade/uncertainty_aware_betting.csv} & LCB/Kelly coverage, returns, percentile and BCa intervals, and concentration checks. \\
+\path{results/semester2_upgrade/race5_polytope_microstructure.csv} & Runner-level boxes, exact simplex intervals, projections, and monotone feasibility. \\
 \bottomrule
 \end{tabularx}
 \end{table}

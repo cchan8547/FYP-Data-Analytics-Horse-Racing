@@ -1,26 +1,190 @@
-\section{Research Priorities and Public Reproducibility}\label{sec:plan}
+\section{Advanced Mathematical Specification, Hypothesis Testing, and Market Microstructure}\label{sec:plan}
 
-\subsection{Preserve the baseline and test temporal robustness}
-The official-data panel, leakage-safe feature pipeline, baseline probability models, calibration procedure, chronological evaluation, and initial WIN-betting analysis form a frozen empirical reference. Further work should determine whether a small, interpretable upgrade produces stable improvement across successive time periods rather than maximize the number of algorithms or tune toward one favorable test result.
+\subsection{Preserved benchmark and chronological identification}\label{sec:plan-priorities}
+The frozen analysis remains the reference point for every matched comparison. Its Combined Logit, LightGBM, market, and uniform outputs are not overwritten. The upgrade isolates five questions: whether ridge regularization respects a calibrated market limit; whether fundamental predictions contain incremental information; whether richer causal geometry and likelihoods improve the representation; whether probability uncertainty should alter wagering; and which stake allocations are identified by truncated live odds.
 
-Rolling-origin evaluation will train on expanding earlier windows and validate on successive later periods. The resulting fold-level scores can assess temporal instability in the market temperature, conditional-logit penalty, and combined-model advantage. Any revised specification that fails to improve chronological validation should be reported as a negative result rather than promoted through test-set searching.
+Three expanding-window outer folds validate on 2022/23, 2023/24, and 2024/25. Within each development window, three chronological validation blocks expand the training origin rather than relying only on a terminal summer block. They select penalties and generate out-of-fold fundamental predictions. A one-parameter market calibration is fitted on the full development window and applied to the later outer fold. All model fitting for the final 2025/26 evaluation uses only earlier seasons. The frozen Combined Logit reproduction guard requires maximum runner-probability and log-loss discrepancies no greater than $10^{-8}$.
 
-\subsection{Market-anchored shrinkage and targeted extensions}
-For combined-model probabilities $\widehat p_{ri}$ and normalized market probabilities $q_{ri}$, a one-parameter candidate is
+The original rolling market-anchored shrinkage candidate is also retained:
 \begin{equation}
-p_{ri}^{(\gamma)}
-=\operatorname{softmax}_{i}\!\left\{\log q_{ri}
+p_{ri}^{(\gamma)}=\operatorname{softmax}_{i}\!\left\{\log q_{ri}
 +\gamma\bigl(\log\widehat p_{ri}-\log q_{ri}\bigr)\right\},
+\qquad \gamma\in[0,1].
 \label{eq:shrinkage-plan}
 \end{equation}
-where the softmax is taken within each race. Here $\gamma=0$ reproduces the market and $\gamma=1$ reproduces the combined model. The weight should be fitted using training and rolling validation periods only. A related fundamental/market combination motivated by Benter remains a small prespecified alternative rather than an unrestricted search\cite{benter1994}.
+Its fold-specific weights are 0.259454, 0.067586, and 0.238490, while the pooled rolling fit selects $\gamma=0$. The corresponding 2025/26 candidate therefore falls back exactly to the calibrated market. This negative result motivates the separate market-offset and two-stage models below rather than a claim that shrinkage alone establishes incremental information.
 
-Other targeted extensions include a longer historical lookback, warm-up exclusions, explicit non-finish mechanisms, field-size-aware historical-rate centring, and a compact feature ablation. Conditional-logit ridge and LightGBM comparisons should use documented validation budgets and matched information sets. The primary acceptance criterion is chronological race log loss with a paired uncertainty interval and a substantively meaningful effect size; Brier loss, top-one strike rate, and calibration remain secondary diagnostics.
+\subsection{Anisotropic market-prior ridge and Benter pooling}\label{sec:plan-ridge}
+Let $q_{ri}$ be normalized market probability and let $z_{ri}$ contain standardized fundamental features. The market-offset penalized conditional logit is
+\begin{align}
+\eta_{ri}(\tau,\beta)&=\tau\log q_{ri}+z_{ri}^{\top}\beta,\\
+(\widehat\tau,\widehat\beta)&=\arg\min_{\tau,\beta}
+\left[-\frac1R\sum_{r=1}^R\sum_i y_{ri}\log p_{ri}(\tau,\beta)
++\frac{\lambda}{2}\lVert\beta\rVert_2^2\right],\qquad \lambda_\tau=0.
+\label{eq:market-offset-objective}
+\end{align}
+The fundamental grid is $\{0.01,0.05,0.1,0.25,0.5,1,2,5\}$, and the market-offset grid extends through $25$. This is ordinary Tikhonov ridge in the standardized feature coordinates\cite{hoerl1970ridge}: no ZCA or covariance whitening is applied. Such whitening would turn the intended $\lVert\beta\rVert_2^2$ penalty into a covariance-weighted penalty in original coordinates and amplify low-singular-value directions.
 
-\subsection{Calibration and execution realism}
-Calibration plots should gain chronologically appropriate uncertainty bands, and expected calibration error should be interpreted alongside sampling noise rather than used to rank tiny differences. Margin-removal methods may be compared as sensitivity analyses, not as automatic replacements for the current market adjustment.
+\begin{tcolorbox}[researchbox]
+\textbf{Proposition (calibrated-market limit).} For finite data and a finite market logit optimum, $\lambda\to\infty$ implies $\widehat\beta(\lambda)\to0$ and $\widehat\tau(\lambda)\to\tau_{\mathrm{mkt}}=1/T_{\mathrm{market}}$.
+\end{tcolorbox}
+For any fixed $\tau$, the objective is coercive in $\beta$ and the unique penalized minimizer satisfies $\lambda\beta=-R^{-1}Z^\top(p-y)$. Since probabilities and targets are bounded, $\lVert\lambda\beta\rVert$ is bounded and hence $\beta=O(\lambda^{-1})$. At $\beta=0$, optimization over the unpenalized $\tau$ is precisely temperature calibration of the market. The numerical table includes $\lambda=10^6$, reports the largest absolute fundamental coefficient, and checks the absolute difference from the independently fitted market calibration. By contrast, isotropic ridge penalizes the market coefficient and approaches race-uniform probabilities.
 
-For betting evaluation, zero ROI remains the absolute-profit reference and $1/O_r-1$ remains the normalized-market reference. Any revised value threshold must be frozen on training and validation evidence only. Timestamped odds, explicit information cutoffs, slippage, and qualifying-signal disappearance are necessary to assess execution realism. Approximate money-flow estimates should enter the model only after broader active-market and synchronization validation; they are not ticket-level observations or evidence of ``smart money''.
+Benter's two-stage log-linear pool uses the out-of-fold fundamental probabilities $p^{\mathrm{fund,oof}}$ rather than in-sample fitted values:
+\begin{equation}
+p_{ri}^{\mathrm{pool}}=\operatorname{softmax}_{i}
+\left\{\tau\log q_{ri}+\alpha\log p_{ri}^{\mathrm{fund,oof}}\right\}.
+\label{eq:benter-pool}
+\end{equation}
+The second stage is fitted in both nonnegative ($\alpha\geq0$) and unconstrained ($\alpha\in\mathbb R$) forms. The fundamental model is then refit on full development data, while the frozen second-stage weights are applied to its outer-fold predictions\cite{benter1994}.
 
-\subsection{Public reproducibility and responsible interpretation}
-The public package retains source-data provenance, analysis scripts, metrics, and editable documents while omitting personal identity and administrative material. A public-content privacy audit checks filenames, text sources, Office XML, and raw PDF metadata for sensitive markers and stale handover instructions. Research documentation distinguishes raw observations, derived estimates, synthetic examples, and interim hold-out evidence. These controls make the analysis easier to inspect without changing the conservative interpretation of the empirical findings.
+At $\lambda=10^6$, the market-offset diagnostic has maximum absolute fundamental coefficient $8.13\times10^{-8}$ and market-calibration absolute error $6.12\times10^{-7}$. Its validation log loss is 2.058943 and fitted market weight 1.037288, whereas isotropic ridge attains 2.468164 with market weight $8.22\times10^{-7}$. Full-development Fold 1 calibration gives $\tau_{\mathrm{mkt}}=1.037287$, avoiding the terminal-summer value 1.1803; the corresponding 2022/23 calibrated-market log loss is 1.965073 rather than 1.987697 under the old inner split.
+
+\begin{table}[htbp]
+\centering
+\caption{Advanced rolling-origin and untouched-hold-out race log loss}\label{tab:advanced-rolling}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Evaluation} & \textbf{Market} & \textbf{Market-offset} & \textbf{Benter $\alpha\geq0$} & \textbf{Benter free $\alpha$} \\
+\midrule
+2022/23 & 1.965073 & 1.964438 & 1.969339 & 1.969339 \\
+2023/24 & 2.021006 & 2.020335 & 2.021033 & 2.020811 \\
+2024/25 & 1.988671 & 1.989278 & 1.988649 & 1.986730 \\
+2025/26 hold-out & 2.034371 & 2.032637 & 2.034550 & 2.032441 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{ridge_prior_and_rolling_ll.png}
+\caption{Market-prior and isotropic regularization paths (upper) and rolling-origin log loss (lower). Dashed paths in the upper panel show fitted market weights.}\label{fig:ridge-prior-rolling}
+\end{figure}
+
+\subsection{Formal tests of incremental information}\label{sec:plan-tests}
+For each outer fold, the pooled rolling folds, and the untouched 2025/26 evaluation, the fundamental predictions are fixed before estimating the test coefficients used for inference. Under $H_0:\alpha=0$, the null estimates $\tau_0$ in the market-only model. With total log likelihoods $\ell_0$ and $\ell_1$, the Wilks statistic is
+\begin{equation}
+W=2\{\ell_1(\widehat\tau,\widehat\alpha)-\ell_0(\tau_0,0)\}.
+\label{eq:wilks}
+\end{equation}
+The unconstrained alternative gives the usual $\chi^2_1$ reference. For the nonnegative alternative, the reported boundary reference is $0.5\chi^2_0+0.5\chi^2_1$\cite{self1987}.
+
+The Rao score test is evaluated only at the null. If $u_{g,\tau}$ and $u_{g,\alpha}$ are meeting-level score sums and $I$ is the null Fisher information, define the nuisance-adjusted cluster scores
+\begin{equation}
+\widetilde u_{g,\alpha}=u_{g,\alpha}-I_{\alpha\tau}I_{\tau\tau}^{-1}u_{g,\tau},
+\qquad
+S=\frac{(\sum_g u_{g,\alpha})^2}{\sum_g\widetilde u_{g,\alpha}^{\,2}}.
+\label{eq:cluster-score}
+\end{equation}
+This meat estimator retains within-meeting dependence while accounting for estimation of $\tau$. The paired studentized comparison instead uses per-race losses $d_r=LL_r^{\mathrm{offset}}-LL_r^{\mathrm{market}}$ from the frozen development-fitted Market-Offset Ridge and calibrated-market predictions on each later outer fold. It therefore evaluates genuine out-of-sample forecast differences rather than refitting an encompassing model on the evaluation outcomes, avoiding the nested in-sample degeneracy associated with likelihood-based model-selection comparisons\cite{diebold1995,vuong1989}. For meeting sums $D_g=\sum_{r\in g}d_r$ and race counts $N_g$, the influence terms $D_g-\bar dN_g$ give a meeting-robust standard error and a Diebold--Mariano-type $t$ statistic with $G-1$ degrees of freedom.
+
+\begin{table}[htbp]
+\centering
+\caption{Incremental-information inference for the outer fundamental predictions}\label{tab:incremental-tests}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Evaluation} & \textbf{Free $\widehat\alpha$} & \textbf{LRT $p$} & \textbf{Boundary $p$} & \textbf{Score $p$} & \textbf{DM $p$} \\
+\midrule
+2022/23 & $+0.0301$ & 0.7644 & 0.3822 & 0.7527 & 0.6677 \\
+2023/24 & $-0.2254$ & 0.0079 & 1.0000 & 0.0046 & 0.5320 \\
+2024/25 & $-0.1471$ & 0.0670 & 1.0000 & 0.0657 & 0.6732 \\
+Pooled rolling & $-0.1344$ & 0.0073 & 1.0000 & 0.0055 & 0.7674 \\
+2025/26 hold-out & $-0.1533$ & 0.0481 & 1.0000 & 0.0560 & 0.0915 \\
+\bottomrule
+\end{tabular}
+\source{LRT uses the unconstrained alternative; the boundary column uses $\alpha\geq0$. The pooled unconstrained LRT and score results concern a negative coefficient, not evidence of beneficial positive incremental information. DM compares development-fitted Market-Offset Ridge with calibrated Market out of sample and does not reject equal race loss at 5\% in any evaluation.}
+\end{table}
+
+\subsection{Causal geometry, continuous form, and fractional outcomes}\label{sec:plan-features}
+The upgraded builder reads the raw race and runner tables in memory and leaves the frozen engineered panel unchanged. Draw $u=(\mathrm{draw}-1)/(n_r-1)$ is represented by shifted Legendre terms
+\begin{equation}
+P_1(u)=u-\tfrac12,\qquad P_2(u)=(u-\tfrac12)^2-\tfrac1{12},
+\qquad \int_0^1P_1(u)P_2(u)\,du=0.
+\label{eq:legendre}
+\end{equation}
+Static $1/12$ prior centering is replaced by $\bar m_{<t}=|\{s<t\}|^{-1}\sum_{s<t}n_s^{-1}$. Course and distance records are shrunk hierarchically toward the horse's own prior career rate $w_h$ and enter as $\Delta_w=w_{\mathrm{context}}-w_h$. Domain orthogonalization replaces raw 90-day ratings by $R_{90}-R_{270}$, centers the weight--distance interaction as $\mathrm{weight}_{\mathrm{rel}}(\mathrm{distance}_{\mathrm{km}}-1.4)$, and retains contextual/connection excess residuals rather than duplicated place/finish measures. No covariance whitening is used. The resulting 51-column design has condition number 14.371919, smallest singular value 0.174541, maximum pairwise $|\rho|=0.867169$, and maximum VIF 15.217163, all improving materially on the legacy values 23.736960, 0.117719, 0.968419, and 47.063414. In the penalty-0.01 Combined Logit sign audit, jockey win rate is $-0.052873$ and recent finish is $+0.032418$, both contrary to their domain signs. Market-Offset Ridge corrects recent finish to $-0.000149$ but leaves jockey win rate negative at $-0.055466$; the table therefore records only the recent-finish reversal as eliminated rather than claiming both coefficients are repaired.
+
+Lengths behind winner are parsed from margins, abbreviations, and mixed fractions and capped at 25. Within each historical course--surface--distance race, finishing-time and LBW residuals are standardized; only their prior values enter later horse ratings. For half-life $h$ and elapsed days $\Delta_{sj}$, each rating uses
+\begin{equation}
+\omega_{sj}(h)=\exp\{-\log(2)\Delta_{sj}/h\},\qquad
+R_{rj}(h)=\frac{\sum_{s<t_r}\omega_{sj}(h)v_{sj}}{\sum_{s<t_r}\omega_{sj}(h)},
+\qquad h\in\{90,270\}.
+\label{eq:ewma}
+\end{equation}
+The model retains the 270-day level and the causal short-minus-long trend $R_{90}-R_{270}$ instead of inserting two nearly duplicate raw ratings. Separate prior PU, UR, FE, DNF, and DISQ histories retain distinct non-completion mechanisms. The warm-up table contrasts all rolling folds with aggregation that excludes the first outer fold while retaining earlier observations as feature burn-in.
+
+Prior running-position sequences generate early pace $E_{ri}$ and late-kick gain $L_{ri}$. If $a_1$ is the first call and $a_{-2},a_{-1}$ are the penultimate and final normalized ranks, $E=(a_1-1)/(n-1)$ and $L=a_{-2}-a_{-1}$. Rival front-runner congestion is
+\begin{equation}
+C_{r,-i}=\sum_{j\ne i}\mathbf1\{E_{rj}<0.25\},
+\label{eq:congestion}
+\end{equation}
+where every $E_{rj}$ is computed only from earlier races. The interaction $E_{ri}C_{r,-i}$ makes runner $i$'s utility depend on rival composition, relaxing runner-isolated IIA. Draw--narrow-rail, relative-weight--distance, and prior wet-going interactions complete the topology.
+
+For a dead heat with winner set $W_r$, fractional multinomial cross-entropy uses
+\begin{equation}
+y_{ri}=\frac{\mathbf1\{i\in W_r\}}{|W_r|},\qquad \sum_i y_{ri}=1,
+\qquad \nabla\mathcal L=R^{-1}X^\top(p-y).
+\label{eq:dead-heat}
+\end{equation}
+Thus all \num{4214} starter races and seven dead heats enter the upgraded likelihood, while the exact \num{4207}-race single-winner sample remains available for frozen matched comparisons. The 2025/26 calibrated-market log loss of 2.034371 uses 865 starter races, including three dead heats whose fractional targets have a positive $\log 2$ entropy lower bound, so it is not directly interchangeable with the 862-race single-winner baseline value 2.032094.
+
+\subsection{Custom grouped-softmax LightGBM}\label{sec:plan-lightgbm}
+For boosting output $f_{ri}$ and market offset $\tau_{\mathrm{mkt}}\log q_{ri}$, the custom objective uses
+\begin{equation}
+p_{ri}=\operatorname{softmax}_{ri}\{\tau_{\mathrm{mkt}}\log q_{rj}+f_{rj}\},\qquad
+g_{ri}=p_{ri}-y_{ri},\qquad h_{ri}=p_{ri}(1-p_{ri}).
+\label{eq:lgbm-race-objective}
+\end{equation}
+Race reductions use cumulative boundaries, and chronological validation controls early stopping. This objective differs fundamentally from fitting independent sigmoids and normalizing afterward: its gradient already accounts for every competitor in the race. The offset also prevents tree step functions from having to reconstruct the continuous log-market signal.
+
+\begin{table}[htbp]
+\centering
+\caption{Binary-normalized and grouped-softmax LightGBM comparison}\label{tab:lgbm-softmax}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Model} & \textbf{Validation LL} & \textbf{Test LL} & \textbf{Test top-one} \\
+\midrule
+Frozen binary-normalized LightGBM & 2.010571 & 2.046935 & 28.54\% \\
+Race-softmax market-offset LightGBM & 1.988499 & 2.031498 & 29.23\% \\
+\bottomrule
+\end{tabular}
+\source{The frozen binary test disadvantage against calibrated market is $+0.014841$ log-loss units. The custom model stops after eight boosting iterations and uses the same fundamental information contract with a market-score offset.}
+\end{table}
+
+\subsection{Delta-method uncertainty and winner's-curse controls}\label{sec:plan-uncertainty}
+For the fitted penalized conditional logit, define the total Fisher information
+\begin{equation}
+H=\sum_rX_r^\top(\operatorname{diag}p_r-p_rp_r^\top)X_r+R\Lambda.
+\label{eq:fisher-information}
+\end{equation}
+For runner $ri$, the probability gradient and delta-method standard error are
+\begin{equation}
+g_{ri}=p_{ri}\left(x_{ri}-\sum_jp_{rj}x_{rj}\right),
+\qquad SE(p_{ri})=\sqrt{g_{ri}^{\top}H^{-1}g_{ri}}.
+\label{eq:delta-se}
+\end{equation}
+LCB value betting selects only if $(p_{ri}-\kappa SE(p_{ri}))d_{ri}-1>e$, with $e\in\{0,0.05\}$ and $\kappa\in\{0,0.5,1,1.645\}$. The uncertainty-shrunk quarter-Kelly rule uses the same lower probability, positive-part Kelly fraction, and a bankroll cap\cite{kelly1956,baker2013}. Both the market-offset and fundamental conditional-logit models are evaluated to distinguish a market-close forecast from a deliberate model--market disagreement stress test. All 88 hold-out meetings enter 5,000 cluster bootstrap draws, including meetings with no bet. Percentile and BCa intervals accompany drawdown and profit after removing the largest winning return\cite{efron1987}.
+
+At edge 0.05 and $\kappa=0$, the market-offset model places only two bets; both higher-uncertainty multipliers and all quarter-Kelly cells place none. This tiny selection cannot support an economic conclusion. The fundamental stress test selects broadly but loses heavily: its unshrunk flat-stake rule places 826 bets with ROI $-35.08\%$ and BCa interval $[-55.21\%,-7.62\%]$. Increasing $\kappa$ to 1.645 reduces coverage to 714 bets, with ROI $-42.44\%$ and interval $[-63.70\%,-11.03\%]$. Uncertainty-shrunk quarter Kelly at $\kappa=1$ places 784 bets and has ROI $-42.06\%$; removing the largest winning return makes every reported variant worse. These controls therefore reject a winner's-curse rescue narrative rather than manufacturing profitability.
+
+\subsection{Simplex-box identification of live stakes}\label{sec:plan-polytope}
+Let $T_t$ be observed WIN pool investment, $r=0.825$, and $\widetilde d_{i,t}$ displayed decimal odds. Under floor truncation with increment $\Delta(\widetilde d)=0.1$ below ten and $1$ at ten or above,
+\begin{equation}
+\widetilde d_{i,t}\leq \frac{rT_t}{B_{i,t}}<\widetilde d_{i,t}+\Delta_{i,t}
+\quad\Longrightarrow\quad
+\frac{rT_t}{\widetilde d_{i,t}+\Delta_{i,t}}<B_{i,t}\leq\frac{rT_t}{\widetilde d_{i,t}}.
+\label{eq:odds-inversion}
+\end{equation}
+Consequently $rT_t/\widetilde d_{i,t}$ is an upper bound, not an exact stake. Summing these upper bounds explains strictly positive naive pool-closure residuals. Intersecting the boxes with $\sum_iB_{i,t}=T_t$ gives exact coordinate intervals
+\begin{align}
+B_{i,t}^{\min}&=\max\{\ell_{i,t},T_t-\sum_{j\ne i}u_{j,t}\},&
+B_{i,t}^{\max}&=\min\{u_{i,t},T_t-\sum_{j\ne i}\ell_{j,t}\}.
+\label{eq:simplex-box}
+\end{align}
+Euclidean and KL projections are computed by one-dimensional dual root solves, and a joint linear feasibility problem tests $B_{i,t}\geq B_{i,t-1}$ over all snapshots. Race 5 contains 16 valid ten-runner snapshots. Every simplex-box polytope is feasible, both projections close every pool total to numerical precision, and a cumulative non-decreasing reconstruction exists. Naive closure residuals range from $0.9821\%$ to $2.1179\%$, consistent with truncation rather than unidentified money leaving the pool.
+
+\subsection{Reproducibility and interpretation}\label{sec:plan-reproducibility}
+All derived tables are written under \path{results/semester2_upgrade/}; no large runner-level upgrade prediction CSV is required. The implementation separates pure grouped-likelihood mathematics, causal feature construction, empirical orchestration, and standard-library polytope calculations. Unit tests check the calibrated-market limit, Legendre orthogonality, causal parsers and decay, fractional-gradient equivalence, custom gradient/Hessian finite differences, delta-standard-error invariance, and simplex-box budget closure. The complete evidence remains a historical research analysis rather than a claim of future profitability or bet executability.

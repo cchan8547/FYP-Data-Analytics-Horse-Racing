@@ -1,0 +1,175 @@
+{
+  "sample": {
+    "starter_races": 4214,
+    "dead_heat_races": 7,
+    "matched_single_winner_races": 4207,
+    "runners": 51149,
+    "lbw_missing_rate": 3.910144870867466e-05,
+    "finish_seconds_missing_rate": 0.0018964202623707209,
+    "running_position_missing_rate": 0.0009384347690081918,
+    "fractional_target_max_sum_error": 0.0,
+    "dead_heat_gradient_max_finite_difference_error": 3.0090743785571306e-10,
+    "full_sample_includes_dead_heats": true,
+    "matched_benchmark_races_retained": 4207
+  },
+  "rolling_parameters": [
+    {
+      "fold": "fold_1",
+      "validation_season": "2022/23",
+      "lambda_fundamental": 1.0,
+      "lambda_market_offset": 5.0,
+      "tau_market_full_development": 1.0372871063197744,
+      "benter_tau": 0.931421990720469,
+      "alpha_nonnegative": 0.10675999002867735,
+      "benter_tau_unconstrained": 0.9314219737731826,
+      "alpha_unconstrained": 0.10675998121992289,
+      "oof_races": 502,
+      "fundamental_oof_scores": {
+        "0.01": 2.237950544049001,
+        "0.05": 2.219449890736134,
+        "0.1": 2.209328041837774,
+        "0.25": 2.1961723240150124,
+        "0.5": 2.188608239977783,
+        "1.0": 2.187472139080069,
+        "2.0": 2.1996663855191634,
+        "5.0": 2.245930026315168
+      },
+      "market_offset_oof_scores": {
+        "0.01": 2.123620453843528,
+        "0.05": 2.1029747872622253,
+        "0.1": 2.0920812472629295,
+        "0.25": 2.07864953304398,
+        "0.5": 2.0705541127239036,
+        "1.0": 2.0649009866443637,
+        "2.0": 2.0616917939535138,
+        "5.0": 2.060253218671173,
+        "10.0": 2.0602697955553437,
+        "25.0": 2.060639536313186
+      }
+    },
+    {
+      "fold": "fold_2",
+      "validation_season": "2023/24",
+      "lambda_fundamental": 0.25,
+      "lambda_market_offset": 5.0,
+      "tau_market_full_development": 1.0817829067760916,
+      "benter_tau": 1.08468344463889,
+      "alpha_nonnegative": 0.0,
+      "benter_tau_unconstrained": 1.0885505460593634,
+      "alpha_unconstrained": -0.005963787759081367,
+      "oof_races": 1003,
+      "fundamental_oof_scores": {
+        "0.01": 2.1902765930536687,
+        "0.05": 2.185497031992768,
+        "0.1": 2.183310610911684,
+        "0.25": 2.1819215831454355,
+        "0.5": 2.184047094343032,
+        "1.0": 2.193082572708832,
+        "2.0": 2.2150374339724044,
+        "5.0": 2.2704624028901574
+      },
+      "market_offset_oof_scores": {
+        "0.01": 2.032895516397821,
+        "0.05": 2.025062816383168,
+        "0.1": 2.020980401435803,
+        "0.25": 2.016191201770895,
+        "0.5": 2.013212584626094,
+        "1.0": 2.0109842051097,
+        "2.0": 2.0097181392302175,
+        "5.0": 2.009293001770585,
+        "10.0": 2.0094369597963646,
+        "25.0": 2.0097154061003466
+      }
+    },
+    {
+      "fold": "fold_3",
+      "validation_season": "2024/25",
+      "lambda_fundamental": 0.1,
+      "lambda_market_offset": 2.0,
+      "tau_market_full_development": 1.0771815879974347,
+      "benter_tau": 1.0929625941766743,
+      "alpha_nonnegative": 0.0,
+      "benter_tau_unconstrained": 1.1813685530035598,
+      "alpha_unconstrained": -0.13155518816274125,
+      "oof_races": 1502,
+      "fundamental_oof_scores": {
+        "0.01": 2.1823788113017186,
+        "0.05": 2.1783946472423414,
+        "0.1": 2.1777631009236593,
+        "0.25": 2.1793445974579186,
+        "0.5": 2.183968791680965,
+        "1.0": 2.1948955432068473,
+        "2.0": 2.2175081752837094,
+        "5.0": 2.2722942606471097
+      },
+      "market_offset_oof_scores": {
+        "0.01": 2.005342192121778,
+        "0.05": 1.9991900277794075,
+        "0.1": 1.9964342812896092,
+        "0.25": 1.993334193669258,
+        "0.5": 1.9915463521979435,
+        "1.0": 1.9903407568842553,
+        "2.0": 1.9898124262151424,
+        "5.0": 1.9899316244215812,
+        "10.0": 1.9902601118817318,
+        "25.0": 1.9906298454876836
+      }
+    },
+    {
+      "fold": "holdout",
+      "validation_season": "2025/26",
+      "lambda_fundamental": 0.1,
+      "lambda_market_offset": 5.0,
+      "tau_market_full_development": 1.0797974630421499,
+      "benter_tau": 1.088154371347544,
+      "alpha_nonnegative": 0.0,
+      "benter_tau_unconstrained": 1.1930510703435109,
+      "alpha_unconstrained": -0.15712510054668397,
+      "oof_races": 2010,
+      "fundamental_oof_scores": {
+        "0.01": 2.1891297156797465,
+        "0.05": 2.1854496064301348,
+        "0.1": 2.1851169462248383,
+        "0.25": 2.1873718317008524,
+        "0.5": 2.1926800404369704,
+        "1.0": 2.2041985699772115,
+        "2.0": 2.2269846181687467,
+        "5.0": 2.281221886698081
+      },
+      "market_offset_oof_scores": {
+        "0.01": 2.0050146809294582,
+        "0.05": 2.0008212665305853,
+        "0.1": 1.9989226438907206,
+        "0.25": 1.9966164023068516,
+        "0.5": 1.9951202551677838,
+        "1.0": 1.9939771377698314,
+        "2.0": 1.9933585638388212,
+        "5.0": 1.9932875802012524,
+        "10.0": 1.993495570883284,
+        "25.0": 1.9937618807814677
+      }
+    }
+  ],
+  "lightgbm": {
+    "offset_market_tau": 1.0780471224252919,
+    "baseline_test_minus_market": 0.014841498693151767
+  },
+  "uncertainty": {
+    "holdout_meetings": 88,
+    "max_standard_error": 0.5601732021289447,
+    "min_standard_error": 0.00017369841326005879,
+    "bootstrap_replicates": 5000
+  },
+  "race5_polytope": {
+    "raw_records": 16,
+    "valid_snapshots": 16,
+    "raw_sha256": "dcaabe165fb9f1f5da0a505567c769afb297291ec4fe5af99e8d57312687d4f1",
+    "all_snapshots_feasible": true,
+    "monotone_projection_feasible": true,
+    "minimum_pool_closure_relative": 0.009821371817224093,
+    "maximum_pool_closure_relative": 0.021178855600210968,
+    "maximum_euclidean_budget_error": 9.313225746154785e-10,
+    "maximum_kl_budget_error": 1.648440957069397e-07
+  },
+  "runner_level_prediction_csv_written": false
+}

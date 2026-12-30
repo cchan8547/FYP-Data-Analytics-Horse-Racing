@@ -1,0 +1,68 @@
+pageType: content
+background: {type: solid, color: "$paper"}
+elements:
+  - elementId: section
+    elementType: text
+    bounds: [48, 18, 520, 18]
+    content: {fontSize: 10, color: "$teal", bold: true, letterSpacing: 1.2, wrap: false, text: "07 / ROLLING INFERENCE + MARKET-PRIOR RIDGE"}
+  - elementId: timing
+    elementType: text
+    bounds: [850, 18, 62, 18]
+    content: {fontSize: 11, color: "$grey", bold: true, align: [right, middle], wrap: false, text: "1:20"}
+  - elementId: title
+    elementType: text
+    bounds: [48, 43, 860, 43]
+    content: {style: "$title", fontSize: 29, wrap: false, text: "The ridge limit is fixed; positive incremental information is not established"}
+  - {elementId: header-rule, elementType: shape, bounds: [48, 96, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: ridge-chart
+    elementType: image
+    bounds: [42, 112, 574, 356]
+    src: "media/ridge_prior_and_rolling_ll.png"
+    fit: {mode: contain}
+  - elementId: test-label
+    elementType: text
+    bounds: [638, 119, 274, 20]
+    content: {fontSize: 11, color: "$teal", bold: true, letterSpacing: 1, wrap: false, text: "BENTER INCREMENTAL TESTS"}
+  - elementId: test-values
+    elementType: text
+    bounds: [638, 149, 274, 152]
+    content:
+      fontSize: 14
+      color: "$ink"
+      lineHeight: 1.28
+      text: |
+        <p><strong>Pooled free α = −0.1344</strong></p>
+        <p>Wilks LRT 7.194 · p = 0.0073</p>
+        <p>Cluster score p = 0.0055 · out-of-sample DM p = 0.7674</p>
+        <p style="margin-top:8px"><strong>Nonnegative α = 0</strong> · boundary p = 1.0000</p>
+        <p style="margin-top:8px">Hold-out free α = −0.1533 · LRT p = 0.0481</p>
+  - {elementId: calibration-box, elementType: shape, bounds: [630, 315, 282, 70], shapeName: roundRect, adjustments: [9000], fill: {type: solid, color: "#DCEEE8"}, border: {style: solid, width: 1, color: "$teal"}}
+  - elementId: calibration
+    elementType: text
+    bounds: [645, 325, 252, 51]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.25
+      text: |
+        <p><strong>Fold 1 full-development τ = 1.0373</strong></p>
+        <p>replaces summer-only 1.1803; Fold 1 market-offset LL = 1.9644</p>
+  - elementId: booster
+    elementType: text
+    bounds: [638, 401, 274, 66]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.28
+      text: |
+        <p><strong>Custom race-softmax LightGBM</strong></p>
+        <p>Test LL <strong>2.031498</strong> vs binary-normalized 2.046935</p>
+  - {elementId: footer-rule, elementType: shape, bounds: [48, 499, 864, 1], shapeName: rect, fill: {type: solid, color: "#CFD8D5"}}
+  - elementId: source
+    elementType: text
+    bounds: [48, 509, 790, 14]
+    content: {style: "$source", wrap: false, text: "Source: isotropic_vs_market_prior_ridge.csv, incremental_information_tests.csv, advanced_rolling_metrics.csv."}
+  - elementId: page-no
+    elementType: text
+    bounds: [874, 506, 38, 18]
+    content: {fontSize: 10, color: "$grey", align: [right, middle], wrap: false, text: "10 / 17"}
